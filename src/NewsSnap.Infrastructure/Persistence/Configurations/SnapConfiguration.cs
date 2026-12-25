@@ -1,6 +1,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
 using NewsSnap.Domain.Entities;
 
 namespace NewsSnap.Infrastructure.Persistence.Configurations;
