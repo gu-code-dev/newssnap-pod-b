@@ -1,14 +1,11 @@
-﻿{
-  "$schema": "https://json.schemastore.org/launchsettings.json",
-  {
-    "$schema": "https://json.schemastore.org/launchsettings.json",
-    "profiles": {
-      "NewsSnap.PipelineWorker": {
-        "commandName": "Project",
-        "dotnetRunMessages": true,
-        "environmentVariables": {
-          "DOTNET_ENVIRONMENT": "Development"
-        }
+{
+  "profiles": {
+    "NewsSnap.PipelineWorker": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
       }
     }
   }
+}
