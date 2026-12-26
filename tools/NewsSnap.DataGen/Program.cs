@@ -23,7 +23,7 @@ switch (command)
 
         // Replace with real article IDs if your generator/repo loads them from elsewhere
         List<int> articleIds = Enumerable.Range(1, 50).ToList();
-        List<NewsSnap.DataGen.Models.ReaderInteraction> interactions = 
+        List<NewsSnap.DataGen.Models.ReaderInteraction> interactions =
             interactions = ReaderGenerator.GenerateInteractions(seed, readers, articleIds);
 
         Directory.CreateDirectory("data/generated");
