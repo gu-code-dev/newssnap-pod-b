@@ -38,7 +38,7 @@ public sealed class ArticleConfiguration : IEntityTypeConfiguration<Article>
             .HasConversion(
                 uri => uri.ToString(),
                 value => new Uri(value))
-            .HasMaxLength(2048);
+            .HasMaxLength(850);
 
         builder.Property(a => a.Language)
             .IsRequired()

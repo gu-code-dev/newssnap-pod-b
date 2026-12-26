@@ -1,6 +1,5 @@
 ﻿
 using System;
-
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -264,34 +263,11 @@ namespace NewsSnap.Infrastructure.Migrations
                 name: "IX_Stories_CategoryId",
                 table: "Stories",
                 column: "CategoryId");
-
-            // Create SQL Server full-text catalog.
-            migrationBuilder.Sql("""
-                CREATE FULLTEXT CATALOG [FTC_Articles] AS DEFAULT;
-                """);
-
-            // Create full-text index on Article Headline and Extract.
-            migrationBuilder.Sql("""
-                CREATE FULLTEXT INDEX ON [dbo].[Articles]
-                (
-                    [Headline] LANGUAGE 1033,
-                    [Extract] LANGUAGE 1033
-                )
-                KEY INDEX [PK_Articles]
-                ON [FTC_Articles]
-                WITH CHANGE_TRACKING AUTO;
-                """);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            // Remove full-text index and catalog before dropping Articles.
-            migrationBuilder.Sql("""
-                DROP FULLTEXT INDEX ON [dbo].[Articles];
-                DROP FULLTEXT CATALOG [FTC_Articles];
-                """);
-
             migrationBuilder.DropTable(
                 name: "Articles");
 
