@@ -1,7 +1,7 @@
 ﻿
 namespace NewsSnap.DataGen.Models
 {
-    public class Reader : ReaderBase
+    public class Reader
     {
         public int Id { get; set; }
 

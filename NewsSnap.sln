@@ -33,18 +33,17 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsSnap.IntegrationTests",
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "config", "config", "{8BE232F8-EF85-48F5-B3B3-B5F03D83AD60}"
 	ProjectSection(SolutionItems) = preProject
-		sources.json = sources.json
+		
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "data", "data", "{E685712D-2090-4F11-830E-CA045125D01D}"
 	ProjectSection(SolutionItems) = preProject
-		articles.json = articles.json
+		
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "generated", "generated", "{2D3F5BAA-2808-471F-B23F-C55F597C9898}"
 	ProjectSection(SolutionItems) = preProject
-		interactions.json = interactions.json
-		readers.json = readers.json
+		
 	EndProjectSection
 EndProject
 Global

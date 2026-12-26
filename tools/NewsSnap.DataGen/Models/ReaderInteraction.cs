@@ -1,37 +1,13 @@
-﻿using NewsSnap.DataGen.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
-namespace NewsSnap.DataGen.Generators;
+namespace NewsSnap.DataGen.Models;
 
-public class ReaderGenerator
+public sealed class ReaderInteraction
 {
-    public static List<Reader> GenerateReaders(int seed)
-    {
-        Random random = new Random(seed);
-
-        string[] languages = { "en", "hi", "fr" };
-
-        string[] categories =
-        {
-            "Technology", "Sports", "Business",
-            "Politics", "World"
-        };
-
-        List<Reader> readers = new();
-
-        for (int i = 1; i <= 500; i++)
-        {
-            readers.Add(new Reader
-            {
-                Id = i,
-                Name = "Reader" + i,
-                Language = languages[random.Next(languages.Length)],
-                PreferredCategories = categories
-                    .OrderBy(x => random.Next())
-                    .Take(2)
-                    .ToList()
-            });
-        }
-
-        return readers;
-    }
+    public int ReaderId { get; set; }
+    public int ArticleId { get; set; }
+    public bool IsLiked { get; set; }
+    public bool IsBookmarked { get; set; }
 }

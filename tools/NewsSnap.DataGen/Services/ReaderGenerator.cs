@@ -32,8 +32,10 @@ public class ReaderGenerator
                 Name = $"Reader{i}",
                 Language = languages[
                     random.Next(languages.Length)],
-                PreferredCategory = categories[
-                    random.Next(categories.Length)]
+                PreferredCategories = new List<string>
+                {
+                    categories[random.Next(categories.Length)]
+                }
             });
         }
 
@@ -72,8 +74,8 @@ public class ReaderGenerator
 
 public class ReaderInteraction
 {
-    internal int ReaderId;
-    internal int ArticleId;
-    internal bool IsLiked;
-    internal bool IsBookmarked;
+    public int ReaderId { get; set; }
+    public int ArticleId { get; set; }
+    public bool IsLiked { get; set; }
+    public bool IsBookmarked { get; set; }
 }

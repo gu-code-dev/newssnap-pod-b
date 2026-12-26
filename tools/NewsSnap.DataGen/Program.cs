@@ -3,6 +3,8 @@ using System.Text.Json;
 using NewsSnap.DataGen.Models;
 using NewsSnap.DataGen.Services;
 
+using ReaderInteraction = NewsSnap.DataGen.Models.ReaderInteraction;
+
 string command = args.Length > 0 ? args[0].ToLowerInvariant() : "readers";
 int seed = 42;
 
@@ -21,8 +23,8 @@ switch (command)
 
         // Replace with real article IDs if your generator/repo loads them from elsewhere
         List<int> articleIds = Enumerable.Range(1, 50).ToList();
-        List<ReaderInteraction> interactions =
-            ReaderGenerator.GenerateInteractions(seed, readers, articleIds);
+        List<NewsSnap.DataGen.Services.ReaderInteraction> interactions =
+            interactions = ReaderGenerator.GenerateInteractions(seed, readers, articleIds);
 
         Directory.CreateDirectory("data/generated");
 
