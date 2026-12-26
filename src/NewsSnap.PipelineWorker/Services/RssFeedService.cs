@@ -1,6 +1,7 @@
 ﻿using System.ServiceModel.Syndication;
 using System.Xml;
 
+using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 
 using NewsSnap.PipelineWorker.Models;
@@ -41,7 +42,12 @@ public class RssFeedService(HttpClient httpClient)
 
             var html = item.Summary?.Text ?? "";
 
-            var document = parser.ParseDocument(html);
+            using var document = parser.ParseDocument(html);
+
+            foreach (var element in document.QuerySelectorAll("script, style").ToList())
+            {
+                element.Remove();
+            }
 
             var cleanText = document.Body?.TextContent ?? "";
 
