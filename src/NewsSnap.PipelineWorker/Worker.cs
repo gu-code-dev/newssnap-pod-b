@@ -1,10 +1,14 @@
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-using NewsSnap.PipelineWorker.Data;
+using NewsSnap.Domain.Entities;
+using NewsSnap.Infrastructure.Persistence;
 using NewsSnap.PipelineWorker.Models;
 using NewsSnap.PipelineWorker.Services;
 
@@ -68,7 +72,11 @@ public sealed class Worker : BackgroundService
             using IServiceScope scope = _scopeFactory.CreateScope();
 
             var rssFeedService = scope.ServiceProvider.GetRequiredService<RssFeedService>();
-            var repository = scope.ServiceProvider.GetRequiredService<PipelineDbContext>(); // Replace with your repository interface/class
+            var dbContext = scope.ServiceProvider.GetRequiredService<NewsSnapDbContext>();
+
+            var allSources = await dbContext.Sources
+                .AsNoTracking()
+                .ToListAsync(stoppingToken);
 
             foreach (var source in sources)
             {
@@ -83,12 +91,75 @@ public sealed class Worker : BackgroundService
                         source.Category,
                         stoppingToken);
 
-                    // If you don't have a repository interface yet, persist via your DbContext
-                    // or log the count while wiring up EF Core/repository persistence:
+                    var hasFeedUri = Uri.TryCreate(source.Url, UriKind.Absolute, out var feedUri);
+
+                    var sourceEntity = allSources.FirstOrDefault(s =>
+                        string.Equals(s.Name, source.Name, StringComparison.OrdinalIgnoreCase) ||
+                        (hasFeedUri && s.FeedUrl == feedUri));
+
+                    if (sourceEntity is null)
+                    {
+                        throw new InvalidOperationException(
+                            $"Source '{source.Name}' ({source.Url}) was not found in dbo.Sources.");
+                    }
+
+                    var savedCount = 0;
+                    var skippedCount = 0;
+
+                    foreach (var fetchedArticle in articles)
+                    {
+                        stoppingToken.ThrowIfCancellationRequested();
+
+                        var rawLink = fetchedArticle.Link?.Trim();
+                        if (string.IsNullOrWhiteSpace(rawLink) ||
+                            !Uri.TryCreate(rawLink, UriKind.Absolute, out var parsedUri) ||
+                            (parsedUri.Scheme != Uri.UriSchemeHttp && parsedUri.Scheme != Uri.UriSchemeHttps))
+                        {
+                            skippedCount++;
+                            continue;
+                        }
+
+                        var exists = await dbContext.Articles
+                            .AsNoTracking()
+                            .AnyAsync(a => a.Link == parsedUri, stoppingToken);
+
+                        if (exists)
+                        {
+                            skippedCount++;
+                            continue;
+                        }
+
+                        var title = string.IsNullOrWhiteSpace(fetchedArticle.Headline)
+                            ? source.Name
+                            : fetchedArticle.Headline.Trim();
+
+                        var language = string.IsNullOrWhiteSpace(fetchedArticle.Language)
+                            ? (string.IsNullOrWhiteSpace(source.Language) ? "en" : source.Language)
+                            : fetchedArticle.Language;
+
+                        var publishedAt = fetchedArticle.PublishedAt == default
+                            ? DateTimeOffset.UtcNow
+                            : fetchedArticle.PublishedAt;
+
+                        var entity = Article.Ingest(
+                            sourceEntity.Id,
+                            title,
+                            parsedUri.AbsoluteUri,
+                            language,
+                            publishedAt,
+                            DateTimeOffset.UtcNow);
+
+                        dbContext.Articles.Add(entity);
+                        await dbContext.SaveChangesAsync(stoppingToken);
+                        savedCount++;
+                    }
+
                     _logger.LogInformation(
-                        "Fetched {Count} articles from {SourceName}.",
+                        "Fetched {FetchedCount} articles from {SourceName} (saved {SavedCount}, skipped {SkippedCount}).",
                         articles.Count,
-                        source.Name);
+                        source.Name,
+                        savedCount,
+                        skippedCount);
                 }
                 catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
                 {
@@ -112,6 +183,12 @@ public sealed class Worker : BackgroundService
         {
             _logger.LogError(ex, "RSS ingest pass failed.");
         }
+    }
+
+    private static Guid CreateDeterministicGuid(string input)
+    {
+        var hash = MD5.HashData(Encoding.UTF8.GetBytes(input.Trim().ToLowerInvariant()));
+        return new Guid(hash);
     }
 
     private static async Task<List<RssSource>> LoadSourcesAsync(CancellationToken ct)

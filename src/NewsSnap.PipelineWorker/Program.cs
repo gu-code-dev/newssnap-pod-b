@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
+using NewsSnap.Infrastructure.Persistence;
 using NewsSnap.PipelineWorker;
 using NewsSnap.PipelineWorker.Data;
 using NewsSnap.PipelineWorker.Services;
@@ -13,6 +14,10 @@ var connectionString =
     ?? throw new InvalidOperationException(
         "Pipeline connection string is missing.");
 
+builder.Services.AddDbContext<NewsSnapDbContext>(
+    options => options.UseSqlServer(connectionString));
+
+// Keep this only if something else in PipelineWorker still injects PipelineDbContext:
 builder.Services.AddDbContext<PipelineDbContext>(
     options => options.UseSqlServer(connectionString));
 

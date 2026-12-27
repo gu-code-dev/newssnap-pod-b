@@ -42,20 +42,7 @@ public class RssFeedService(HttpClient httpClient)
 
             var html = item.Summary?.Text ?? "";
 
-            using var document = parser.ParseDocument(html);
-
-            foreach (var element in document.QuerySelectorAll("script, style").ToList())
-            {
-                element.Remove();
-            }
-
-            var cleanText = document.Body?.TextContent ?? "";
-
-            cleanText = string.Join(
-                " ",
-                cleanText.Split(
-                    (char[]?)null,
-                    StringSplitOptions.RemoveEmptyEntries));
+            var cleanText = ExtractCleanText(html, parser);
 
             var extract = cleanText.Length > 300
                 ? cleanText[..300]
@@ -76,5 +63,41 @@ public class RssFeedService(HttpClient httpClient)
         }
 
         return articles;
+    }
+
+    internal static string RemoveScriptAndStyleTags(string html)
+    {
+        if (string.IsNullOrWhiteSpace(html))
+            return string.Empty;
+
+        var parser = new HtmlParser();
+        using var document = parser.ParseDocument(html);
+
+        RemoveScriptAndStyleElements(document);
+
+        return document.Body?.InnerHtml ?? string.Empty;
+    }
+
+    private static string ExtractCleanText(string html, HtmlParser parser)
+    {
+        using var document = parser.ParseDocument(html);
+
+        RemoveScriptAndStyleElements(document);
+
+        var cleanText = document.Body?.TextContent ?? "";
+
+        return string.Join(
+            " ",
+            cleanText.Split(
+                (char[]?)null,
+                StringSplitOptions.RemoveEmptyEntries));
+    }
+
+    private static void RemoveScriptAndStyleElements(IDocument document)
+    {
+        foreach (var element in document.QuerySelectorAll("script, style").ToList())
+        {
+            element.Remove();
+        }
     }
 }
