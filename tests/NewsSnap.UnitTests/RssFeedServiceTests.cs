@@ -1,4 +1,4 @@
-﻿using NewsSnap.PipelineWorker.Services;
+using NewsSnap.PipelineWorker.Services;
 
 using Xunit;
 
