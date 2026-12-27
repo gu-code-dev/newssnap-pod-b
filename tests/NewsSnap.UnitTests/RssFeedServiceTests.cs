@@ -21,4 +21,3 @@ public class RssFeedServiceTests
         Assert.Contains("Body", result);
     }
 }
-
