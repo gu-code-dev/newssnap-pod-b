@@ -1,6 +1,8 @@
+
 # NewsSnap local stack
 #   docker compose --profile infra up -d   # SQL Server, RabbitMQ, Ollama
-#   docker compose --profile full up -d    # everything (after the Dockerfile issues are done)
+#   docker compose --profile full up -d    # everything
+
 name: newssnap
 
 x-dotnet-env: &dotnet-env
@@ -12,7 +14,10 @@ x-dotnet-env: &dotnet-env
 
 services:
   sqlserver:
-    image: mcr.microsoft.com/mssql/server:2022-latest
+    image: newssnap-sqlserver:2022-fts
+    build:
+      context: .
+      dockerfile: Dockerfile.sqlserver
     profiles: ["infra", "full"]
     environment:
       ACCEPT_EULA: "Y"
@@ -64,7 +69,9 @@ services:
     # docker compose exec ollama ollama pull llama3.2:3b
 
   api:
-    build: { context: ., dockerfile: src/NewsSnap.Api/Dockerfile }
+    build:
+      context: .
+      dockerfile: src/NewsSnap.Api/Dockerfile
     profiles: ["full"]
     environment:
       <<: *dotnet-env
@@ -76,10 +83,13 @@ services:
       Llm__Endpoint: ${LLM_ENDPOINT}
       Llm__ApiKey: ${LLM_API_KEY}
       Ml__ModelsPath: /app/models
-    volumes: ["./models:/app/models:ro"]
+    volumes:
+      - "./models:/app/models:ro"
     depends_on:
-      sqlserver: { condition: service_healthy }
-      rabbitmq: { condition: service_healthy }
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health/ready || exit 1"]
       interval: 15s
@@ -87,26 +97,37 @@ services:
     restart: unless-stopped
 
   pipelineworker:
-    build: { context: ., dockerfile: src/NewsSnap.PipelineWorker/Dockerfile }
+    build:
+      context: .
+      dockerfile: src/NewsSnap.PipelineWorker/Dockerfile
     profiles: ["full"]
     environment:
       <<: *dotnet-env
       ConnectionStrings__Default: "Server=sqlserver,1433;Database=${DB_NAME}PipelineWorker;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True"
     depends_on:
-      sqlserver: { condition: service_healthy }
-      rabbitmq: { condition: service_healthy }
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
     restart: unless-stopped
 
   web:
-    build: { context: web/newssnap-web }
+    build:
+      context: web/newssnap-web
     profiles: ["full"]
     restart: unless-stopped
 
   gateway:
-    build: { context: ., dockerfile: src/NewsSnap.Gateway/Dockerfile }
+    build:
+      context: .
+      dockerfile: src/NewsSnap.Gateway/Dockerfile
     profiles: ["full"]
-    ports: ["8080:8080"]
-    depends_on: [api, pipelineworker, web]
+    ports:
+      - "8080:8080"
+    depends_on:
+      - api
+      - pipelineworker
+      - web
     restart: unless-stopped
 
 volumes:

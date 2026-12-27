@@ -197,44 +197,110 @@ flowchart LR
 1. **Install the tools**
    - Git, the .NET 10 SDK, Node.js 22 LTS and Docker Desktop.
    - Check with `dotnet --version`, `node --version` and `docker --version`.
+
 2. **Get the code**
    - Run the clone commands below.
    - You should see the solution file and the `src` folder.
+
 3. **Create your settings**
    - Copy `.env.example` to `.env`.
    - `.env` holds local passwords. Git never commits it.
+   - Use your own strong local passwords. Never share or commit them.
+
 4. **Start the databases**
    - Docker starts SQL Server, RabbitMQ and Ollama.
-   - Wait until `docker compose ps` shows `healthy`.
-5. **Build and test**
-   - `dotnet build` should end with `0 Warning(s)` and `0 Error(s)`.
+   - Wait until `docker compose ps` shows the containers as healthy.
+
+5. **Configure the API database connection**
+   - The API reads its database connection string from .NET User Secrets.
+   - Each developer must configure their own local connection string.
+   - Do not put real passwords in `appsettings.json` or commit them to Git.
+
+6. **Build and test**
+   - `dotnet build` should complete successfully.
    - `dotnet test` should show every test as passed.
-6. **Run the API**
-   - Open http://localhost:5080/swagger.
+
+7. **Run the API**
+   - Open `http://localhost:5080/swagger`.
    - You should see the Swagger page.
-7. **Run the web app**
-   - Open http://localhost:4200.
+
+8. **Run the web app**
+   - Open `http://localhost:4200`.
    - You should see the Angular start page.
-8. **Pick your first issue**
+
+9. **Pick your first issue**
    - Open the Issues tab. Start with #1 as a pod.
    - Read `CONTRIBUTING.md` before your first PR.
 
-```bash
+### Windows CMD setup commands
+
+Run these commands from the repository root:
+
+```cmd
 git clone https://github.com/gu-code-dev/newssnap-pod-b.git
 cd newssnap-pod-b
-cp .env.example .env                    # set local passwords
-
-docker compose --profile infra up -d    # SQL Server, RabbitMQ, Ollama
-docker compose ps                       # wait for "healthy"
-dotnet build                            # expect 0 warnings, 0 errors
-dotnet test                             # expect all tests passed
-
-dotnet run --project src/NewsSnap.Api        # terminal 1: http://localhost:5080/swagger
-
-cd web/newssnap-web                       # terminal 2
-npm ci
-npx ng serve                            # http://localhost:4200
+copy .env.example .env
 ```
+
+Edit `.env` and set your own local passwords.
+
+Start the infrastructure:
+
+```cmd
+docker compose --profile infra up -d
+docker compose ps
+```
+
+Initialize .NET User Secrets if not already initialized:
+
+```cmd
+dotnet user-secrets init --project src\NewsSnap.Api
+```
+
+Set the API connection string. Replace `YOUR_SQL_PASSWORD` with the password you configured locally in `.env`. Do not use the placeholder literally.
+
+```cmd
+dotnet user-secrets set "ConnectionStrings:Default" "Server=127.0.0.1,1433;Database=NewsSnap;User Id=sa;Password=YOUR_SQL_PASSWORD;TrustServerCertificate=True;" --project src\NewsSnap.Api
+```
+
+Check that the setting exists:
+
+```cmd
+dotnet user-secrets list --project src\NewsSnap.Api
+```
+
+Build and test:
+
+```cmd
+dotnet build
+dotnet test
+```
+
+Apply database migrations:
+
+```cmd
+dotnet ef database update --project src\NewsSnap.Infrastructure --startup-project src\NewsSnap.Api
+```
+
+Run the API:
+
+```cmd
+dotnet run --project src\NewsSnap.Api
+```
+
+Open `http://localhost:5080/swagger` in your browser.
+
+In a second CMD window, run the Angular app:
+
+```cmd
+cd web\newssnap-web
+npm ci
+npx ng serve
+```
+
+Open `http://localhost:4200`.
+
+**Security note:** .NET User Secrets are stored locally outside the project directory. Never commit real passwords, API keys, or the `.env` file.
 
 - The repo starts as a scaffold.
 - Every .NET project exists, builds and passes its first tests.
@@ -244,14 +310,14 @@ npx ng serve                            # http://localhost:4200
 
 ## Solution structure
 
-```
+```text
 NewsSnap.sln
 src/
   NewsSnap.Domain/            entities, value objects, rules, events
   NewsSnap.Application/       services, DTOs, validators, interfaces
   NewsSnap.Infrastructure/    EF Core, repositories, RabbitMQ, ML and LLM clients
   NewsSnap.Api/               controllers, middleware, auth, Razor admin pages
-  NewsSnap.PipelineWorker/ news pipeline worker (RSS ingest, clean-up, dedup)
+  NewsSnap.PipelineWorker/    news pipeline worker (RSS ingest, clean-up, dedup)
   NewsSnap.Gateway/           YARP gateway
   NewsSnap.ML/                model input and output classes
   NewsSnap.ML.Trainer/        console app that trains and checks models
@@ -259,11 +325,11 @@ tools/NewsSnap.DataGen/       data importer and generator
 tests/
   NewsSnap.UnitTests/
   NewsSnap.IntegrationTests/
-web/newssnap-web/          Angular app
-models/                  trained model files
-data/                    sample data
-deploy/k8s/              Kubernetes manifests
-docs/                    plans, reviews and logs
+web/newssnap-web/             Angular app
+models/                       trained model files
+data/                         sample data
+deploy/k8s/                   Kubernetes manifests
+docs/                         plans, reviews and logs
 ```
 
 - Each folder under `src/`, `tests/` and `tools/` is one **.NET project** with a `.csproj` file.
@@ -275,7 +341,7 @@ docs/                    plans, reviews and logs
 | `NewsSnap.Application` | The use cases | Services, DTOs, validators, interfaces | Domain |
 | `NewsSnap.Infrastructure` | Talks to the outside world | EF Core, repositories, RabbitMQ, ML and LLM clients | Application, ML |
 | `NewsSnap.Api` | Answers HTTP requests | Controllers, middleware, auth, Razor admin pages | Application, Infrastructure |
-| `NewsSnap.PipelineWorker` | News pipeline worker (rss ingest, clean-up, dedup) | Message handlers, its own DbContext | Domain |
+| `NewsSnap.PipelineWorker` | News pipeline worker (RSS ingest, clean-up, dedup) | Message handlers, its own DbContext | Domain |
 | `NewsSnap.Gateway` | The single front door | YARP routes and clusters | Nothing |
 | `NewsSnap.ML` | Model input and output shapes | Input and output classes | Nothing |
 | `NewsSnap.ML.Trainer` | Trains and checks the models | Training commands, metrics, the quality gate | ML |
@@ -300,6 +366,7 @@ flowchart TB
 ---
 
 ### Check the .NET SDK on Windows
+
 - Open a new terminal in VS Code.
 - Run `dotnet --list-sdks`.
 - Look for a version that starts with `10.0`.
