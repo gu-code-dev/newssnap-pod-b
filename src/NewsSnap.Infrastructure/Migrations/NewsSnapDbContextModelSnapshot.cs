@@ -170,6 +170,11 @@ namespace NewsSnap.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("ConsecutiveFailures")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
                     b.Property<string>("FeedUrl")
                         .IsRequired()
                         .HasMaxLength(2048)
@@ -184,6 +189,9 @@ namespace NewsSnap.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
+
+                    b.Property<DateTimeOffset?>("LastSuccessfulFetchAt")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -201,6 +209,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000001"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://feeds.bbci.co.uk/news/world/rss.xml",
                             Health = "Healthy",
                             Language = "en",
@@ -209,6 +218,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000002"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://feeds.bbci.co.uk/news/technology/rss.xml",
                             Health = "Healthy",
                             Language = "en",
@@ -217,6 +227,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000003"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://feeds.npr.org/1001/rss.xml",
                             Health = "Healthy",
                             Language = "en",
@@ -225,6 +236,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000004"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
                             Health = "Healthy",
                             Language = "en",
@@ -233,6 +245,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000005"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
                             Health = "Healthy",
                             Language = "en",
@@ -241,6 +254,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000006"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://www.theguardian.com/world/rss",
                             Health = "Healthy",
                             Language = "en",
@@ -249,6 +263,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000007"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://www.theguardian.com/technology/rss",
                             Health = "Healthy",
                             Language = "en",
@@ -257,6 +272,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000008"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "http://rss.cnn.com/rss/edition_world.rss",
                             Health = "Healthy",
                             Language = "en",
@@ -265,6 +281,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000009"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "http://rss.cnn.com/rss/edition_technology.rss",
                             Health = "Healthy",
                             Language = "en",
@@ -273,6 +290,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000010"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://www.aljazeera.com/xml/rss/all.xml",
                             Health = "Healthy",
                             Language = "en",
@@ -281,6 +299,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000011"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://www.theverge.com/rss/index.xml",
                             Health = "Healthy",
                             Language = "en",
@@ -289,6 +308,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000012"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://techcrunch.com/feed/",
                             Health = "Healthy",
                             Language = "en",
@@ -297,6 +317,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000013"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://feeds.arstechnica.com/arstechnica/index",
                             Health = "Healthy",
                             Language = "en",
@@ -305,6 +326,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000014"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://www.wired.com/feed/rss",
                             Health = "Healthy",
                             Language = "en",
@@ -313,6 +335,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000015"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://www.engadget.com/rss.xml",
                             Health = "Healthy",
                             Language = "en",
@@ -321,6 +344,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000016"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://www.polygon.com/rss/index.xml",
                             Health = "Healthy",
                             Language = "en",
@@ -329,6 +353,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000017"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://www.espn.com/espn/rss/news",
                             Health = "Healthy",
                             Language = "en",
@@ -337,6 +362,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000018"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://www.nasa.gov/rss/dyn/breaking_news.rss",
                             Health = "Healthy",
                             Language = "en",
@@ -345,6 +371,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000019"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://www.sciencedaily.com/rss/all.xml",
                             Health = "Healthy",
                             Language = "en",
@@ -353,6 +380,7 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000020"),
+                            ConsecutiveFailures = 0,
                             FeedUrl = "https://www.cnbc.com/id/100003114/device/rss/rss.html",
                             Health = "Healthy",
                             Language = "en",
