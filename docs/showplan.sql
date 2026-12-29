@@ -4,7 +4,7 @@ GO
 SELECT
     StoryId,
     COUNT(*) AS ReadCount
-FROM dbo.Interactions WITH (INDEX(IX_Interactions_OccurredAt_Kind_StoryId))
+FROM dbo.Interactions
 WHERE Kind = 'View'
   AND OccurredAt >= DATEADD(HOUR, -6, SYSDATETIMEOFFSET())
 GROUP BY StoryId;
