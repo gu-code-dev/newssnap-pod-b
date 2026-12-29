@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+
 using NewsSnap.Application.Feed.DTOs;
 using NewsSnap.Application.Feed.Interfaces;
 

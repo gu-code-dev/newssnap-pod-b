@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+
 using NewsSnap.Application.Feed.DTOs;
 using NewsSnap.Application.Feed.Interfaces;
 using NewsSnap.Domain.Enums;

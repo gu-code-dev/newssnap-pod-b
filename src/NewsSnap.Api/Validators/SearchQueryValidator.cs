@@ -1,5 +1,6 @@
 
 using FluentValidation;
+
 using Microsoft.AspNetCore.Mvc;
 
 namespace NewsSnap.Api.Validators;

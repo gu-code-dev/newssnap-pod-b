@@ -1,9 +1,11 @@
 
 using FluentValidation;
+
 using Microsoft.AspNetCore.Mvc;
+
+using NewsSnap.Api.Validators;
 using NewsSnap.Application.Feed.DTOs;
 using NewsSnap.Application.Feed.Interfaces;
-using NewsSnap.Api.Validators;
 
 namespace NewsSnap.Api.Controllers;
 

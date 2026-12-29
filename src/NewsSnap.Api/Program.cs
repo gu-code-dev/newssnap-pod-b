@@ -1,6 +1,8 @@
 using FluentValidation;
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+
 using NewsSnap.Api.Validators;
 using NewsSnap.Application.Feed.Interfaces;
 using NewsSnap.Infrastructure.Feed;
