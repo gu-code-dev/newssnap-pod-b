@@ -62,4 +62,3 @@ namespace NewsSnap.Infrastructure.Migrations
         }
     }
 }
-
