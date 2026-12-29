@@ -1,4 +1,3 @@
-
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -23,7 +22,7 @@ public sealed class ArticleConfiguration : IEntityTypeConfiguration<Article>
             .HasMaxLength(500);
 
         builder.Property(a => a.Extract)
-            .IsRequired()
+            .IsRequired(false)
             .HasMaxLength(4000);
 
         builder.Property(a => a.Headline)

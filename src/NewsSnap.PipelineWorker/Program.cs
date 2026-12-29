@@ -1,8 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 
+using NewsSnap.Application.Retention;
 using NewsSnap.Infrastructure.Persistence;
+using NewsSnap.Infrastructure.Retention;
 using NewsSnap.PipelineWorker;
-using NewsSnap.PipelineWorker.Data;
 using NewsSnap.PipelineWorker.Services;
 
 var builder = Host.CreateApplicationBuilder(args);
@@ -10,18 +11,19 @@ var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddHttpClient<RssFeedService>();
 
 var connectionString =
-    builder.Configuration.GetConnectionString("Pipeline")
+    builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException(
-        "Pipeline connection string is missing.");
+        "Database connection string 'Default' is not configured.");
 
-builder.Services.AddDbContext<NewsSnapDbContext>(
-    options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<NewsSnapDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
-// Keep this only if something else in PipelineWorker still injects PipelineDbContext:
-builder.Services.AddDbContext<PipelineDbContext>(
-    options => options.UseSqlServer(connectionString));
+builder.Services.AddScoped<
+    IArticleRetentionService,
+    ArticleRetentionService>();
 
 builder.Services.AddHostedService<Worker>();
+builder.Services.AddHostedService<RssIngestWorker>();
 
 var host = builder.Build();
 

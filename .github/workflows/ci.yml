@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -16,12 +17,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
+
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
+
       - run: dotnet restore
+
       - run: dotnet build --no-restore -c Release
+
+      - name: Build SQL Server image with Full-Text Search
+        run: docker build -f Dockerfile.sqlserver -t newssnap-sqlserver:2022-fts .
+
       - run: dotnet format --verify-no-changes --no-restore
+
       - name: Test with coverage (Testcontainers uses the runner's Docker)
         run: dotnet test --no-build -c Release --collect:"XPlat Code Coverage" --logger trx --results-directory TestResults
 
@@ -43,17 +52,20 @@ jobs:
     defaults: { run: { working-directory: web/newssnap-web } }
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
           cache: npm
           cache-dependency-path: web/newssnap-web/package-lock.json
+
       - run: npm ci
 
       - name: Lint Angular TypeScript and HTML
         run: npx ng lint
 
       - run: npx ng test --watch=false --browsers=ChromeHeadless
+
       - run: npx ng build --configuration production
 
   # Switched on in M5 by setting the repository variable ENABLE_MODEL_GATE=true
@@ -63,14 +75,18 @@ jobs:
     needs: backend
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-dotnet@v4
         with: { global-json-file: global.json }
+
       - name: Generate data and train
         run: |
           dotnet run --project tools/NewsSnap.DataGen -c Release -- generate --seed 42 --out data/generated
           dotnet run --project src/NewsSnap.ML.Trainer -c Release -- train-all --data data/generated --out models
+
       - name: Check metrics against the quality gate
         run: dotnet run --project src/NewsSnap.ML.Trainer -c Release -- gate --metrics models/metrics.json
+
       - uses: actions/upload-artifact@v4
         with: { name: models, path: models }
 

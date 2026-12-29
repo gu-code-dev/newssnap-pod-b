@@ -12,7 +12,13 @@
   </ItemGroup>
 
   <ItemGroup>
+<<<<<<< HEAD
     <InternalsVisibleTo Include="NewsSnap.UnitTests" />
+=======
+    <ProjectReference Include="..\NewsSnap.Domain\NewsSnap.Domain.csproj" />
+    <ProjectReference Include="..\NewsSnap.Application\NewsSnap.Application.csproj" />
+    <ProjectReference Include="..\NewsSnap.Infrastructure\NewsSnap.Infrastructure.csproj" />
+>>>>>>> origin/dev
   </ItemGroup>
 
 
