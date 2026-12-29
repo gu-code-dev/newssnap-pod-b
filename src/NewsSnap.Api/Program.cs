@@ -1,6 +1,9 @@
-
+using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
+using NewsSnap.Api.Validators;
+using NewsSnap.Application.Feed.Interfaces;
+using NewsSnap.Infrastructure.Feed;
 using NewsSnap.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,11 +16,25 @@ var connectionString =
 builder.Services.AddDbContext<NewsSnapDbContext>(options =>
     options.UseSqlServer(connectionString));
 
+// Register application services.
+builder.Services.AddScoped<IFeedService, FeedService>();
+builder.Services.AddScoped<IStorySearchService, StorySearchService>();
+builder.Services.AddScoped<IStoryDetailService, StoryDetailService>();
+
+// Register FluentValidation validators.
+builder.Services.AddScoped<IValidator<FeedQuery>, FeedQueryValidator>();
+builder.Services.AddScoped<IValidator<SearchQuery>, SearchQueryValidator>();
+
+// Configure ProblemDetails.
+builder.Services.AddProblemDetails();
+
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
