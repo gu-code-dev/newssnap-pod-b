@@ -1,4 +1,3 @@
-
 using NewsSnap.Domain.Events;
 using NewsSnap.Domain.ValueObjects;
 
@@ -12,7 +11,7 @@ public sealed class Article : Entity
 
     public string Title { get; private set; } = string.Empty;
 
-    public string Extract { get; private set; } = string.Empty;
+    public string? Extract { get; private set; } = string.Empty;
 
     public NormalisedHeadline Headline { get; private set; } = null!;
 
