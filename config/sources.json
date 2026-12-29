@@ -1,8 +1,123 @@
+
 [
   {
-    "Name": "BBC News Technology",
+    "Name": "BBC Hindi",
+    "Url": "https://feeds.bbci.co.uk/hindi/rss.xml",
+    "Language": "hi",
+    "Category": "World"
+  },
+  {
+    "Name": "BBC Technology",
     "Url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
     "Language": "en",
     "Category": "Technology"
+  },
+  {
+    "Name": "NPR News",
+    "Url": "https://feeds.npr.org/1001/rss.xml",
+    "Language": "en",
+    "Category": "World"
+  },
+  {
+    "Name": "New York Times World",
+    "Url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+    "Language": "en",
+    "Category": "World"
+  },
+  {
+    "Name": "New York Times Technology",
+    "Url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
+    "Language": "en",
+    "Category": "Technology"
+  },
+  {
+    "Name": "The Guardian World",
+    "Url": "https://www.theguardian.com/world/rss",
+    "Language": "en",
+    "Category": "World"
+  },
+  {
+    "Name": "The Guardian Technology",
+    "Url": "https://www.theguardian.com/technology/rss",
+    "Language": "en",
+    "Category": "Technology"
+  },
+  {
+    "Name": "CNN World",
+    "Url": "http://rss.cnn.com/rss/edition_world.rss",
+    "Language": "en",
+    "Category": "World"
+  },
+  {
+    "Name": "France 24 Français",
+    "Url": "https://www.france24.com/fr/rss",
+    "Language": "fr",
+    "Category": "World"
+  },
+  {
+    "Name": "Al Jazeera",
+    "Url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "Language": "en",
+    "Category": "World"
+  },
+  {
+    "Name": "The Verge",
+    "Url": "https://www.theverge.com/rss/index.xml",
+    "Language": "en",
+    "Category": "Technology"
+  },
+  {
+    "Name": "TechCrunch",
+    "Url": "https://techcrunch.com/feed/",
+    "Language": "en",
+    "Category": "Technology"
+  },
+  {
+    "Name": "Ars Technica",
+    "Url": "https://feeds.arstechnica.com/arstechnica/index",
+    "Language": "en",
+    "Category": "Technology"
+  },
+  {
+    "Name": "Wired",
+    "Url": "https://www.wired.com/feed/rss",
+    "Language": "en",
+    "Category": "Technology"
+  },
+  {
+    "Name": "Engadget",
+    "Url": "https://www.engadget.com/rss.xml",
+    "Language": "en",
+    "Category": "Technology"
+  },
+  {
+    "Name": "Polygon",
+    "Url": "https://www.polygon.com/rss/index.xml",
+    "Language": "en",
+    "Category": "Gaming"
+  },
+  {
+    "Name": "ESPN News",
+    "Url": "https://www.espn.com/espn/rss/news",
+    "Language": "en",
+    "Category": "Sports"
+  },
+  {
+    "Name": "NASA News",
+    "Url": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+    "Language": "en",
+    "Category": "Science"
+  },
+  {
+    "Name": "ScienceDaily",
+    "Url": "https://www.sciencedaily.com/rss/all.xml",
+    "Language": "en",
+    "Category": "Science"
+  },
+  {
+    "Name": "CNBC News",
+    "Url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+    "Language": "en",
+    "Category": "Business"
   }
 ]

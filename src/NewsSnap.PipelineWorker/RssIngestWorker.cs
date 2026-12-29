@@ -1,5 +1,4 @@
-using System.Security.Cryptography;
-using System.Text;
+
 using System.Text.Json;
 
 using Microsoft.EntityFrameworkCore;
@@ -21,7 +20,9 @@ public sealed class RssIngestWorker : BackgroundService
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILogger<RssIngestWorker> _logger;
 
-    public RssIngestWorker(IServiceScopeFactory scopeFactory, ILogger<RssIngestWorker> logger)
+    public RssIngestWorker(
+        IServiceScopeFactory scopeFactory,
+        ILogger<RssIngestWorker> logger)
     {
         _scopeFactory = scopeFactory;
         _logger = logger;
@@ -30,6 +31,7 @@ public sealed class RssIngestWorker : BackgroundService
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         List<RssSource> sources;
+
         try
         {
             sources = await LoadSourcesAsync(stoppingToken);
@@ -65,14 +67,19 @@ public sealed class RssIngestWorker : BackgroundService
         }
     }
 
-    private async Task RunIngestPassAsync(List<RssSource> sources, CancellationToken stoppingToken)
+    private async Task RunIngestPassAsync(
+        List<RssSource> sources,
+        CancellationToken stoppingToken)
     {
         try
         {
             using IServiceScope scope = _scopeFactory.CreateScope();
 
-            var rssFeedService = scope.ServiceProvider.GetRequiredService<RssFeedService>();
-            var dbContext = scope.ServiceProvider.GetRequiredService<NewsSnapDbContext>();
+            var rssFeedService =
+                scope.ServiceProvider.GetRequiredService<RssFeedService>();
+
+            var dbContext =
+                scope.ServiceProvider.GetRequiredService<NewsSnapDbContext>();
 
             var allSources = await dbContext.Sources
                 .AsNoTracking()
@@ -91,10 +98,16 @@ public sealed class RssIngestWorker : BackgroundService
                         source.Category,
                         stoppingToken);
 
-                    var hasFeedUri = Uri.TryCreate(source.Url, UriKind.Absolute, out var feedUri);
+                    var hasFeedUri = Uri.TryCreate(
+                        source.Url,
+                        UriKind.Absolute,
+                        out var feedUri);
 
                     var sourceEntity = allSources.FirstOrDefault(s =>
-                        string.Equals(s.Name, source.Name, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(
+                            s.Name,
+                            source.Name,
+                            StringComparison.OrdinalIgnoreCase) ||
                         (hasFeedUri && s.FeedUrl == feedUri));
 
                     if (sourceEntity is null)
@@ -111,17 +124,24 @@ public sealed class RssIngestWorker : BackgroundService
                         stoppingToken.ThrowIfCancellationRequested();
 
                         var rawLink = fetchedArticle.Link?.Trim();
+
                         if (string.IsNullOrWhiteSpace(rawLink) ||
-                            !Uri.TryCreate(rawLink, UriKind.Absolute, out var parsedUri) ||
-                            (parsedUri.Scheme != Uri.UriSchemeHttp && parsedUri.Scheme != Uri.UriSchemeHttps))
+                            !Uri.TryCreate(
+                                rawLink,
+                                UriKind.Absolute,
+                                out var parsedUri) ||
+                            (parsedUri.Scheme != Uri.UriSchemeHttp &&
+                             parsedUri.Scheme != Uri.UriSchemeHttps))
                         {
                             skippedCount++;
                             continue;
                         }
 
                         var exists = await dbContext.Articles
-    .AsNoTracking()
-    .AnyAsync(a => a.Link == parsedUri, stoppingToken);
+                            .AsNoTracking()
+                            .AnyAsync(
+                                a => a.Link == parsedUri,
+                                stoppingToken);
 
                         if (exists)
                         {
@@ -129,35 +149,56 @@ public sealed class RssIngestWorker : BackgroundService
                             continue;
                         }
 
-                        var title = string.IsNullOrWhiteSpace(fetchedArticle.Headline)
+                        var title = string.IsNullOrWhiteSpace(
+                            fetchedArticle.Headline)
                             ? source.Name
                             : fetchedArticle.Headline.Trim();
 
-                        var language = string.IsNullOrWhiteSpace(fetchedArticle.Language)
-                            ? (string.IsNullOrWhiteSpace(source.Language) ? "en" : source.Language)
-                            : fetchedArticle.Language;
+                        var language = string.IsNullOrWhiteSpace(
+                            fetchedArticle.Language)
+                            ? (string.IsNullOrWhiteSpace(source.Language)
+                                ? "en"
+                                : source.Language)
+                            : fetchedArticle.Language.Trim();
 
                         var publishedAt = fetchedArticle.PublishedAt == default
                             ? DateTimeOffset.UtcNow
                             : fetchedArticle.PublishedAt;
 
+                        // Use the cleaned extract received from RssFeedService.
+                        var cleanedText = fetchedArticle.Extract ?? string.Empty;
+
+                        var normalizedText = string.Join(
+                            " ",
+                            cleanedText.Split(
+                                (char[]?)null,
+                                StringSplitOptions.RemoveEmptyEntries));
+
+                        // Use the title as a fallback when the RSS feed has no summary.
+                        var extract = string.IsNullOrWhiteSpace(normalizedText)
+                            ? title
+                            : normalizedText;
+
+                        // Keep the extract within 300 characters.
+                        if (extract.Length > 300)
+                        {
+                            extract = extract[..300].TrimEnd();
+                        }
+
                         var entity = Article.Ingest(
                             sourceEntity.Id,
                             title,
+                            extract,
                             parsedUri.AbsoluteUri,
                             language,
                             publishedAt,
                             DateTimeOffset.UtcNow);
 
-                        var cleanedText = ExtractTextFromFetchedArticle(fetchedArticle);
-                        var extract = string.IsNullOrWhiteSpace(cleanedText)
-                            ? string.Empty
-                            : (cleanedText.Length <= 300 ? cleanedText : cleanedText[..300].TrimEnd());
-
                         dbContext.Articles.Add(entity);
-                        await dbContext.SaveChangesAsync(stoppingToken);
-                        savedCount++;
 
+                        await dbContext.SaveChangesAsync(stoppingToken);
+
+                        savedCount++;
                     }
 
                     _logger.LogInformation(
@@ -167,7 +208,8 @@ public sealed class RssIngestWorker : BackgroundService
                         savedCount,
                         skippedCount);
                 }
-                catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+                catch (OperationCanceledException)
+                    when (stoppingToken.IsCancellationRequested)
                 {
                     throw;
                 }
@@ -181,7 +223,8 @@ public sealed class RssIngestWorker : BackgroundService
                 }
             }
         }
-        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        catch (OperationCanceledException)
+            when (stoppingToken.IsCancellationRequested)
         {
             throw;
         }
@@ -191,53 +234,8 @@ public sealed class RssIngestWorker : BackgroundService
         }
     }
 
-    private static string? BuildExtract(object fetchedArticle, string fallbackTitle)
-    {
-        // Prefer cleaned text/summary/excerpt properties on fetchedArticle if present,
-        // normalized to single-line whitespace and capped at 300 characters.
-        var rawText = ExtractTextFromFetchedArticle(fetchedArticle);
-        if (string.IsNullOrWhiteSpace(rawText))
-        {
-            return null;
-        }
-
-        var normalized = string.Join(
-            ' ',
-            rawText.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
-
-        return normalized.Length <= 300
-            ? normalized
-            : normalized[..300].TrimEnd();
-    }
-
-    private static string? ExtractTextFromFetchedArticle(object fetchedArticle)
-    {
-        var type = fetchedArticle.GetType();
-        string[] candidateNames = ["CleanedText", "Summary", "Excerpt", "Description", "Content"];
-
-        foreach (var name in candidateNames)
-        {
-            var prop = type.GetProperty(name);
-            if (prop?.PropertyType == typeof(string))
-            {
-                var value = prop.GetValue(fetchedArticle) as string;
-                if (!string.IsNullOrWhiteSpace(value))
-                {
-                    return value;
-                }
-            }
-        }
-
-        return null;
-    }
-
-    private static Guid CreateDeterministicGuid(string input)
-    {
-        var hash = MD5.HashData(Encoding.UTF8.GetBytes(input.Trim().ToLowerInvariant()));
-        return new Guid(hash);
-    }
-
-    private static async Task<List<RssSource>> LoadSourcesAsync(CancellationToken ct)
+    private static async Task<List<RssSource>> LoadSourcesAsync(
+        CancellationToken ct)
     {
         var path = Path.Combine(
             AppContext.BaseDirectory,
@@ -246,7 +244,9 @@ public sealed class RssIngestWorker : BackgroundService
 
         if (!File.Exists(path))
         {
-            throw new FileNotFoundException($"RSS sources configuration not found at '{path}'.", path);
+            throw new FileNotFoundException(
+                $"RSS sources configuration not found at '{path}'.",
+                path);
         }
 
         var json = await File.ReadAllTextAsync(path, ct);

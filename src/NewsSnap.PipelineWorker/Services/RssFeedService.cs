@@ -1,3 +1,4 @@
+
 using System.ServiceModel.Syndication;
 using System.Xml;
 
@@ -19,8 +20,19 @@ public class RssFeedService(HttpClient httpClient)
     {
         var articles = new List<NewsArticle>();
 
-        using var response = await httpClient.GetAsync(
-            url, ct);
+        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+
+        request.Headers.UserAgent.ParseAdd("NewsSnapRSSReader/1.0");
+
+        request.Headers.Accept.ParseAdd("application/rss+xml");
+        request.Headers.Accept.ParseAdd("application/atom+xml");
+        request.Headers.Accept.ParseAdd("application/xml");
+        request.Headers.Accept.ParseAdd("text/xml");
+
+        using var response = await httpClient.SendAsync(
+            request,
+            HttpCompletionOption.ResponseHeadersRead,
+            ct);
 
         response.EnsureSuccessStatusCode();
 
@@ -30,6 +42,9 @@ public class RssFeedService(HttpClient httpClient)
         using var reader = XmlReader.Create(stream);
 
         var feed = SyndicationFeed.Load(reader);
+
+        if (feed == null)
+            return articles;
 
         var parser = new HtmlParser();
 
