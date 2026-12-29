@@ -1,96 +1,29 @@
-{
-  "sources": [
-    {
-      "name": "BBC News - Top Stories",
-      "url": "https://feeds.bbci.co.uk/news/rss.xml",
-      "language": "en"
-    },
-    {
-      "name": "BBC News - World",
-      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
-      "language": "en"
-    },
-    {
-      "name": "BBC News - Technology",
-      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
-      "language": "en"
-    },
-    {
-      "name": "BBC News - Science",
-      "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
-      "language": "en"
-    },
-    {
-      "name": "The Hindu - Default",
-      "url": "https://www.thehindu.com/feeder/default.rss",
-      "language": "en"
-    },
-    {
-      "name": "The Hindu - Sci-Tech",
-      "url": "https://www.thehindu.com/sci-tech/feeder/default.rss",
-      "language": "en"
-    },
-    {
-      "name": "DW - All English",
-      "url": "https://rss.dw.com/rdf/rss-en-all",
-      "language": "en"
-    },
-    {
-      "name": "DW - Science English",
-      "url": "https://rss.dw.com/xml/rss_en_science",
-      "language": "en"
-    },
+New-Item -ItemType Directory -Force -Path .\config | Out-Null
 
-    {
-      "name": "Navbharat Times - India",
-      "url": "https://navbharattimes.indiatimes.com/india/rssfeedstopstories.cms",
-      "language": "hi"
-    },
-    {
-      "name": "Navbharat Times - World",
-      "url": "https://navbharattimes.indiatimes.com/world/rssfeedstopstories.cms",
-      "language": "hi"
-    },
-    {
-      "name": "Navbharat Times - Tech",
-      "url": "https://navbharattimes.indiatimes.com/tech/rssfeedstopstories.cms",
-      "language": "hi"
-    },
-    {
-      "name": "Amar Ujala - India",
-      "url": "https://www.amarujala.com/rss/india-news.xml",
-      "language": "hi"
-    },
-    {
-      "name": "Amar Ujala - Tech",
-      "url": "https://www.amarujala.com/rss/technology.xml",
-      "language": "hi"
-    },
-    {
-      "name": "BBC Hindi",
-      "url": "https://feeds.bbci.co.uk/hindi/rss.xml",
-      "language": "hi"
-    },
+$json = @'
+[
+  { "name": "BBC World", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "language": "en" },
+  { "name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "language": "en" },
+  { "name": "NPR News", "url": "https://feeds.npr.org/1001/rss.xml", "language": "en" },
+  { "name": "New York Times World", "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "language": "en" },
+  { "name": "New York Times Technology", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml", "language": "en" },
+  { "name": "The Guardian World", "url": "https://www.theguardian.com/world/rss", "language": "en" },
+  { "name": "The Guardian Technology", "url": "https://www.theguardian.com/technology/rss", "language": "en" },
+  { "name": "CNN World", "url": "http://rss.cnn.com/rss/edition_world.rss", "language": "en" },
+  { "name": "CNN Technology", "url": "http://rss.cnn.com/rss/edition_technology.rss", "language": "en" },
+  { "name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "language": "en" },
+  { "name": "The Verge", "url": "https://www.theverge.com/rss/index.xml", "language": "en" },
+  { "name": "TechCrunch", "url": "https://techcrunch.com/feed/", "language": "en" },
+  { "name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index", "language": "en" },
+  { "name": "Wired", "url": "https://www.wired.com/feed/rss", "language": "en" },
+  { "name": "Engadget", "url": "https://www.engadget.com/rss.xml", "language": "en" },
+  { "name": "Polygon", "url": "https://www.polygon.com/rss/index.xml", "language": "en" },
+  { "name": "ESPN News", "url": "https://www.espn.com/espn/rss/news", "language": "en" },
+  { "name": "NASA News", "url": "https://www.nasa.gov/rss/dyn/breaking_news.rss", "language": "en" },
+  { "name": "ScienceDaily", "url": "https://www.sciencedaily.com/rss/all.xml", "language": "en" },
+  { "name": "CNBC News", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "language": "en" }
+]
+'@
 
-    {
-      "name": "El Pais - Portada",
-      "url": "https://elpais.com/rss/elpais/portada.xml",
-      "language": "es"
-    },
-    {
-      "name": "El Pais - Tecnologia",
-      "url": "https://elpais.com/rss/tecnologia/portada.xml",
-      "language": "es"
-    },
-    {
-      "name": "BBC Mundo",
-      "url": "https://feeds.bbci.co.uk/mundo/rss.xml",
-      "language": "es"
-    },
-    {
-      "name": "DW - Espanol",
-      "url": "https://rss.dw.com/rdf/rss-es-all",
-      "language": "es"
-    }
-  ]
-}
+$targetPath = Join-Path (Resolve-Path .\config).Path 'sources.json'
+[System.IO.File]::WriteAllText($targetPath, $json, [System.Text.UTF8Encoding]::new($false))
