@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Worker">
+﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -8,19 +8,15 @@
 
   <ItemGroup>
     <ProjectReference Include="..\NewsSnap.Domain\NewsSnap.Domain.csproj" />
+    <ProjectReference Include="..\NewsSnap.Application\NewsSnap.Application.csproj" />
     <ProjectReference Include="..\NewsSnap.Infrastructure\NewsSnap.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-<<<<<<< HEAD
-    <InternalsVisibleTo Include="NewsSnap.UnitTests" />
-=======
-    <ProjectReference Include="..\NewsSnap.Domain\NewsSnap.Domain.csproj" />
-    <ProjectReference Include="..\NewsSnap.Application\NewsSnap.Application.csproj" />
-    <ProjectReference Include="..\NewsSnap.Infrastructure\NewsSnap.Infrastructure.csproj" />
->>>>>>> origin/dev
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>NewsSnap.UnitTests</_Parameter1>
+    </AssemblyAttribute>
   </ItemGroup>
-
 
   <ItemGroup>
     <PackageReference Include="AngleSharp" Version="1.11.3" />

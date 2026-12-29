@@ -120,8 +120,8 @@ public sealed class RssIngestWorker : BackgroundService
                         }
 
                         var exists = await dbContext.Articles
-                            .AsNoTracking()
-                            .AnyAsync(a => a.Link == parsedUri, stoppingToken);
+    .AsNoTracking()
+    .AnyAsync(a => a.Link == parsedUri, stoppingToken);
 
                         if (exists)
                         {
@@ -132,8 +132,6 @@ public sealed class RssIngestWorker : BackgroundService
                         var title = string.IsNullOrWhiteSpace(fetchedArticle.Headline)
                             ? source.Name
                             : fetchedArticle.Headline.Trim();
-
-                        var extract = BuildExtract(fetchedArticle, title);
 
                         var language = string.IsNullOrWhiteSpace(fetchedArticle.Language)
                             ? (string.IsNullOrWhiteSpace(source.Language) ? "en" : source.Language)
@@ -149,12 +147,17 @@ public sealed class RssIngestWorker : BackgroundService
                             parsedUri.AbsoluteUri,
                             language,
                             publishedAt,
-                            DateTimeOffset.UtcNow,
-                            extract);
+                            DateTimeOffset.UtcNow);
+
+                        var cleanedText = ExtractTextFromFetchedArticle(fetchedArticle);
+                        var extract = string.IsNullOrWhiteSpace(cleanedText)
+                            ? string.Empty
+                            : (cleanedText.Length <= 300 ? cleanedText : cleanedText[..300].TrimEnd());
 
                         dbContext.Articles.Add(entity);
                         await dbContext.SaveChangesAsync(stoppingToken);
                         savedCount++;
+
                     }
 
                     _logger.LogInformation(
