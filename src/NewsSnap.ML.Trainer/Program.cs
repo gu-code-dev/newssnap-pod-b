@@ -8,17 +8,17 @@ var command = string.Join(' ', args.TakeWhile(a => !a.StartsWith("--", StringCom
 switch (command)
 {
     case "train dedup":
-    {
-        var options = new DedupOptions(
-            DataPath: GetOption(args, "--data") ?? Path.Combine("data", "dedup", "articles.json"),
-            PairsPath: GetOption(args, "--pairs") ?? Path.Combine("data", "pairs.csv"),
-            MetricsPath: GetOption(args, "--metrics") ?? Path.Combine("models", "metrics.json"),
-            ModelPath: GetOption(args, "--model") ?? Path.Combine("models", "dedup-featurizer.zip"),
-            HandCheckDay: DateOnly.Parse(
-                GetOption(args, "--hand-check-day") ?? "2026-12-24", CultureInfo.InvariantCulture));
+        {
+            var options = new DedupOptions(
+                DataPath: GetOption(args, "--data") ?? Path.Combine("data", "dedup", "articles.json"),
+                PairsPath: GetOption(args, "--pairs") ?? Path.Combine("data", "pairs.csv"),
+                MetricsPath: GetOption(args, "--metrics") ?? Path.Combine("models", "metrics.json"),
+                ModelPath: GetOption(args, "--model") ?? Path.Combine("models", "dedup-featurizer.zip"),
+                HandCheckDay: DateOnly.Parse(
+                    GetOption(args, "--hand-check-day") ?? "2026-12-24", CultureInfo.InvariantCulture));
 
-        return DedupTrainer.Run(options);
-    }
+            return DedupTrainer.Run(options);
+        }
 
     default:
         Console.WriteLine("Usage: dotnet run --project src/NewsSnap.ML.Trainer -- train dedup");
