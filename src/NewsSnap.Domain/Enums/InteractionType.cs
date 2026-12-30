@@ -5,5 +5,6 @@ public enum InteractionType
     View,
     Like,
     Share,
-    Skip
+    Skip,
+    Bookmark
 }

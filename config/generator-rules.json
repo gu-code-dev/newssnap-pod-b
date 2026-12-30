@@ -1,0 +1,16 @@
+{
+  "ReaderCount": 500,
+  "Languages": [
+    "en",
+    "hi",
+    "fr"
+  ],
+  "Categories": [
+    "Technology",
+    "Sports",
+    "Business",
+    "Politics",
+    "World"
+  ],
+  "InteractionProbability": 0.10
+}
