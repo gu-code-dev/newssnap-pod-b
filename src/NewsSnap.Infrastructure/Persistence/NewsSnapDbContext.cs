@@ -20,6 +20,8 @@ public sealed class NewsSnapDbContext : DbContext
     public DbSet<Interaction> Interactions => Set<Interaction>();
     public DbSet<Snap> Snaps => Set<Snap>();
 
+    public DbSet<Comment> Comments => Set<Comment>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
