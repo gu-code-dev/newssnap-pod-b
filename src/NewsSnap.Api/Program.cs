@@ -1,8 +1,14 @@
+using FluentValidation;
+
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
+using NewsSnap.Api.Validators;
 using NewsSnap.Application.Comments;
+using NewsSnap.Application.Feed.Interfaces;
 using NewsSnap.Application.Interactions;
 using NewsSnap.Infrastructure.Comments;
+using NewsSnap.Infrastructure.Feed;
 using NewsSnap.Infrastructure.Interactions;
 using NewsSnap.Infrastructure.Persistence;
 
@@ -16,15 +22,24 @@ var connectionString =
 builder.Services.AddDbContext<NewsSnapDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-builder.Services.AddControllers();
-builder.Services.AddOpenApi();
-builder.Services.AddHealthChecks();
+// Register application services.
+builder.Services.AddScoped<IFeedService, FeedService>();
+builder.Services.AddScoped<IStorySearchService, StorySearchService>();
+builder.Services.AddScoped<IStoryDetailService, StoryDetailService>();
 
-// Issue #10: one error shape (ProblemDetails), a clock, and the interaction and comment services.
+// Register FluentValidation validators.
+builder.Services.AddScoped<IValidator<FeedQuery>, FeedQueryValidator>();
+builder.Services.AddScoped<IValidator<SearchQuery>, SearchQueryValidator>();
+
+// Configure ProblemDetails and other services.
 builder.Services.AddProblemDetails();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<IInteractionService, InteractionService>();
 builder.Services.AddScoped<ICommentService, CommentService>();
+
+builder.Services.AddControllers();
+builder.Services.AddOpenApi();
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
