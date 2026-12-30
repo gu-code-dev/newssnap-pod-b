@@ -1,3 +1,4 @@
+
 using Microsoft.EntityFrameworkCore;
 
 using NewsSnap.Application.Feed.DTOs;
@@ -28,7 +29,17 @@ public sealed class StorySearchService : IStorySearchService
         if (pageSize < 1 || pageSize > 100)
             throw new ArgumentOutOfRangeException(nameof(pageSize));
 
-        query = query.Trim();
+        // Remove existing quotes and build an AND search expression.
+        var searchTerms = query
+            .Replace("\"", string.Empty)
+            .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+
+        if (searchTerms.Length == 0)
+            throw new ArgumentException("Search query must contain a search term.");
+
+        var fullTextQuery = string.Join(
+            " AND ",
+            searchTerms.Select(term => $"\"{term}\""));
 
         if (!string.IsNullOrWhiteSpace(language))
             language = language.Trim().ToLowerInvariant();
@@ -38,20 +49,15 @@ public sealed class StorySearchService : IStorySearchService
             .SqlQuery<SearchHit>($"""
                 SELECT
                     a.StoryId,
-                    MAX(
-                        CASE
-                            WHEN headline.[KEY] IS NOT NULL
-                                THEN headline.[RANK] * 2
-                            ELSE extracted.[RANK]
-                        END
-                    ) AS Rank
+                    MAX(COALESCE(headline.[RANK], 0)) AS HeadlineRank,
+                    MAX(COALESCE(extracted.[RANK], 0)) AS ExtractRank
                 FROM dbo.Articles AS a
                 LEFT JOIN CONTAINSTABLE(
-                    dbo.Articles, Headline, {query}
+                    dbo.Articles, Headline, {fullTextQuery}
                 ) AS headline
                     ON a.Id = headline.[KEY]
                 LEFT JOIN CONTAINSTABLE(
-                    dbo.Articles, Extract, {query}
+                    dbo.Articles, Extract, {fullTextQuery}
                 ) AS extracted
                     ON a.Id = extracted.[KEY]
                 WHERE a.StoryId IS NOT NULL
@@ -63,8 +69,12 @@ public sealed class StorySearchService : IStorySearchService
                 """)
             .ToListAsync(cancellationToken);
 
+        // Headline matches come first, followed by the highest rank.
         var rankedHits = searchHits
-            .OrderByDescending(hit => hit.Rank)
+            .OrderByDescending(hit => hit.HeadlineRank > 0)
+            .ThenByDescending(hit => Math.Max(
+                hit.HeadlineRank,
+                hit.ExtractRank))
             .ToList();
 
         var storyIds = rankedHits
@@ -135,7 +145,7 @@ public sealed class StorySearchService : IStorySearchService
                     story.Id,
                     story.Headline.Value,
                     publishedAt,
-                    hit.Rank,
+                    Math.Max(hit.HeadlineRank, hit.ExtractRank),
                     sources,
                     snapText);
             })
@@ -151,6 +161,8 @@ public sealed class StorySearchService : IStorySearchService
     {
         public Guid StoryId { get; set; }
 
-        public int Rank { get; set; }
+        public int HeadlineRank { get; set; }
+
+        public int ExtractRank { get; set; }
     }
 }

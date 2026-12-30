@@ -159,7 +159,7 @@ public sealed class FeedApiTests : IClassFixture<SqlServerFixture>
         Assert.NotNull(result);
         Assert.Equal(storyId, result.StoryId);
         Assert.Equal(1, result.ArticleCount);
-        Assert.Contains("BBC World", result.Sources);
+        Assert.Contains("BBC Hindi", result.Sources);
 
         Assert.Contains(
             result.Snaps,
@@ -168,7 +168,7 @@ public sealed class FeedApiTests : IClassFixture<SqlServerFixture>
     }
 
     [Fact]
-    public async Task Search_WithValidQuery_ReturnsOk()
+    public async Task Search_WithTwoWordQuery_ReturnsOk()
     {
         var connectionString = await CreateDatabaseAsync();
 
@@ -185,7 +185,7 @@ public sealed class FeedApiTests : IClassFixture<SqlServerFixture>
         var client = factory.CreateClient();
 
         var response = await client.GetAsync(
-            "/api/v1/search?q=monsoon");
+            "/api/v1/search?q=heavy%20rain");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
@@ -194,6 +194,84 @@ public sealed class FeedApiTests : IClassFixture<SqlServerFixture>
 
         Assert.NotNull(results);
         Assert.Empty(results);
+    }
+
+    [Fact]
+    public async Task Search_HeadlineMatchAppearsBeforeExtractMatch()
+    {
+        var connectionString = await CreateDatabaseAsync();
+
+        using var factory = CreateFactory(connectionString);
+
+        Guid headlineStoryId;
+        Guid extractStoryId;
+
+        await using (var scope = factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider
+                .GetRequiredService<NewsSnapDbContext>();
+
+            await db.Database.MigrateAsync();
+
+            var headlineArticle = Article.Ingest(
+                SourceId,
+                "Heavy rain causes flooding",
+                "Weather conditions continue across the region.",
+                $"https://example.test/headline/{Guid.NewGuid():N}",
+                "en",
+                DateTimeOffset.UtcNow,
+                DateTimeOffset.UtcNow);
+
+            var extractArticle = Article.Ingest(
+                SourceId,
+                "Weather update across the region",
+                "Heavy rain causes flooding in several areas.",
+                $"https://example.test/extract/{Guid.NewGuid():N}",
+                "en",
+                DateTimeOffset.UtcNow,
+                DateTimeOffset.UtcNow);
+
+            var headlineStory = Story.StartFrom(headlineArticle);
+            headlineStory.MarkReady(DateTimeOffset.UtcNow);
+
+            var extractStory = Story.StartFrom(extractArticle);
+            extractStory.MarkReady(DateTimeOffset.UtcNow);
+
+            headlineStoryId = headlineStory.Id;
+            extractStoryId = extractStory.Id;
+
+            db.Stories.AddRange(headlineStory, extractStory);
+
+            await db.SaveChangesAsync();
+        }
+
+        var client = factory.CreateClient();
+
+        List<SearchResultDto>? results = null;
+
+        for (var attempt = 0; attempt < 30; attempt++)
+        {
+            var response = await client.GetAsync(
+                "/api/v1/search?q=heavy%20rain");
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+            results = await response.Content
+                .ReadFromJsonAsync<List<SearchResultDto>>();
+
+            if (results?.Count == 2)
+            {
+                break;
+            }
+
+            await Task.Delay(TimeSpan.FromSeconds(1));
+        }
+
+        Assert.NotNull(results);
+        Assert.Equal(2, results.Count);
+
+        Assert.Equal(headlineStoryId, results[0].StoryId);
+        Assert.Equal(extractStoryId, results[1].StoryId);
     }
 
     [Fact]
