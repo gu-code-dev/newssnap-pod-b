@@ -10,12 +10,16 @@ public sealed class Source : Entity
     public string Language { get; private set; }
     public SourceHealth Health { get; private set; }
 
+    public DateTimeOffset? LastSuccessfulFetchAt { get; private set; }
+    public int ConsecutiveFailures { get; private set; }
+
     private Source(string name, Uri feedUrl, string language)
     {
         Name = name;
         FeedUrl = feedUrl;
         Language = language;
         Health = SourceHealth.Healthy;
+        ConsecutiveFailures = 0;
     }
 
     public static Source Create(string name, string feedUrl, string language)
@@ -36,6 +40,19 @@ public sealed class Source : Entity
     public void MarkHealthy() => Health = SourceHealth.Healthy;
     public void MarkDegraded() => Health = SourceHealth.Degraded;
     public void MarkUnavailable() => Health = SourceHealth.Unavailable;
+
+    public void RecordFetchSuccess(DateTimeOffset occurredAt)
+    {
+        LastSuccessfulFetchAt = occurredAt;
+        ConsecutiveFailures = 0;
+        MarkHealthy();
+    }
+
+    public void RecordFetchFailure()
+    {
+        ConsecutiveFailures++;
+        MarkDegraded();
+    }
 
     public void EnsureAvailable()
     {
