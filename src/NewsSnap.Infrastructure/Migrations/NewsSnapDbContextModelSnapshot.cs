@@ -17,7 +17,7 @@ namespace NewsSnap.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.0")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -200,10 +200,10 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000001"),
-                            FeedUrl = "https://feeds.bbci.co.uk/news/world/rss.xml",
+                            FeedUrl = "https://feeds.bbci.co.uk/hindi/rss.xml",
                             Health = "Healthy",
-                            Language = "en",
-                            Name = "BBC World"
+                            Language = "hi",
+                            Name = "BBC Hindi"
                         },
                         new
                         {
@@ -264,10 +264,10 @@ namespace NewsSnap.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("10000000-0000-0000-0000-000000000009"),
-                            FeedUrl = "http://rss.cnn.com/rss/edition_technology.rss",
+                            FeedUrl = "https://www.france24.com/fr/rss",
                             Health = "Healthy",
-                            Language = "en",
-                            Name = "CNN Technology"
+                            Language = "fr",
+                            Name = "France 24 Français"
                         },
                         new
                         {

@@ -1,3 +1,4 @@
+
 using NewsSnap.Domain.Events;
 using NewsSnap.Domain.ValueObjects;
 
@@ -58,9 +59,30 @@ public sealed class Article : Entity
         PublishedAt = publishedAt;
     }
 
+    // Backward-compatible overload for existing callers and tests.
     public static Article Ingest(
         Guid sourceId,
         string title,
+        string link,
+        string language,
+        DateTimeOffset publishedAt,
+        DateTimeOffset occurredAt)
+    {
+        return Ingest(
+            sourceId,
+            title,
+            title,
+            link,
+            language,
+            publishedAt,
+            occurredAt);
+    }
+
+    // New overload that accepts the actual article extract.
+    public static Article Ingest(
+        Guid sourceId,
+        string title,
+        string extract,
         string link,
         string language,
         DateTimeOffset publishedAt,
@@ -71,6 +93,9 @@ public sealed class Article : Entity
 
         if (string.IsNullOrWhiteSpace(title))
             throw new ArgumentException("Title is required.", nameof(title));
+
+        if (string.IsNullOrWhiteSpace(extract))
+            throw new ArgumentException("Extract is required.", nameof(extract));
 
         if (!Uri.TryCreate(link, UriKind.Absolute, out var uri) ||
             (uri.Scheme != Uri.UriSchemeHttp &&
@@ -87,7 +112,7 @@ public sealed class Article : Entity
         var article = new Article(
             sourceId,
             title,
-            title,
+            extract,
             NormalisedHeadline.From(title),
             uri,
             language,
