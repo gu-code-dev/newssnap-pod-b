@@ -1,4 +1,417 @@
-﻿article_id_1,article_id_2,headline_1,headline_2,label
-1,2,India announces new education policy,New education policy announced in India,
-1,3,India announces new education policy,India wins cricket match,
-2,3,New education policy announced in India,India wins cricket match,
+﻿article_id_1,article_id_2,headline_1,headline_2,label,score,split
+7,1,Delhi air quality turns severe,RBI holds repo rate at 6.5%,0,0.0735,train
+7,8,Delhi air quality turns severe,"Thick smog chokes Delhi, AQI crosses 450",1,0.2103,train
+7,2,Delhi air quality turns severe,Reserve Bank keeps interest rates unchanged,0,0.0751,train
+7,4,Delhi air quality turns severe,India wins series 3-1 against Australia,0,0.1391,train
+7,5,Delhi air quality turns severe,Team India clinch the series in Sydney,0,0.1654,train
+7,3,Delhi air quality turns severe,"RBI leaves key rate steady, eyes inflation",0,0.1503,train
+7,9,Delhi air quality turns severe,India announces new education policy,0,0.1140,train
+7,6,Delhi air quality turns severe,India seal 3-1 Test series victory over Australia,0,0.1023,train
+7,13,Delhi air quality turns severe,Heavy rain floods streets in Mumbai,0,0.0560,train
+7,14,Delhi air quality turns severe,Mumbai rains disrupt trains and traffic,0,0.0729,train
+7,15,Delhi air quality turns severe,Waterlogging in Mumbai after downpour,0,0.0781,train
+7,18,Delhi air quality turns severe,Stock market hits record high,0,0.0930,train
+7,16,Delhi air quality turns severe,India lose first ODI to England,0,0.0701,train
+7,17,Delhi air quality turns severe,England beat India in opening one-day match,0,0.0806,train
+7,10,Delhi air quality turns severe,Apple unveils new iPhone with faster chip,0,0.0486,train
+7,11,Delhi air quality turns severe,New iPhone launched with upgraded processor,0,0.0375,train
+7,12,Delhi air quality turns severe,Apple's latest iPhone brings bigger battery and faster chip,0,0.1093,train
+1,8,RBI holds repo rate at 6.5%,"Thick smog chokes Delhi, AQI crosses 450",0,0.0397,train
+1,2,RBI holds repo rate at 6.5%,Reserve Bank keeps interest rates unchanged,1,0.5091,train
+1,4,RBI holds repo rate at 6.5%,India wins series 3-1 against Australia,0,0.1215,train
+1,5,RBI holds repo rate at 6.5%,Team India clinch the series in Sydney,0,0.1236,train
+1,3,RBI holds repo rate at 6.5%,"RBI leaves key rate steady, eyes inflation",1,0.2925,train
+1,9,RBI holds repo rate at 6.5%,India announces new education policy,0,0.0877,train
+1,6,RBI holds repo rate at 6.5%,India seal 3-1 Test series victory over Australia,0,0.1095,train
+1,13,RBI holds repo rate at 6.5%,Heavy rain floods streets in Mumbai,0,0.0648,train
+1,14,RBI holds repo rate at 6.5%,Mumbai rains disrupt trains and traffic,0,0.0242,train
+1,15,RBI holds repo rate at 6.5%,Waterlogging in Mumbai after downpour,0,0.0740,train
+1,18,RBI holds repo rate at 6.5%,Stock market hits record high,0,0.1407,train
+1,16,RBI holds repo rate at 6.5%,India lose first ODI to England,0,0.1212,train
+1,17,RBI holds repo rate at 6.5%,England beat India in opening one-day match,0,0.1323,train
+1,10,RBI holds repo rate at 6.5%,Apple unveils new iPhone with faster chip,0,0.0556,train
+1,11,RBI holds repo rate at 6.5%,New iPhone launched with upgraded processor,0,0.0180,train
+1,12,RBI holds repo rate at 6.5%,Apple's latest iPhone brings bigger battery and faster chip,0,0.1181,train
+8,2,"Thick smog chokes Delhi, AQI crosses 450",Reserve Bank keeps interest rates unchanged,0,0.0216,train
+8,4,"Thick smog chokes Delhi, AQI crosses 450",India wins series 3-1 against Australia,0,0.0351,train
+8,5,"Thick smog chokes Delhi, AQI crosses 450",Team India clinch the series in Sydney,0,0.0502,train
+8,3,"Thick smog chokes Delhi, AQI crosses 450","RBI leaves key rate steady, eyes inflation",0,0.0310,train
+8,9,"Thick smog chokes Delhi, AQI crosses 450",India announces new education policy,0,0.0311,train
+8,6,"Thick smog chokes Delhi, AQI crosses 450",India seal 3-1 Test series victory over Australia,0,0.0391,train
+8,13,"Thick smog chokes Delhi, AQI crosses 450",Heavy rain floods streets in Mumbai,0,0.0078,train
+8,14,"Thick smog chokes Delhi, AQI crosses 450",Mumbai rains disrupt trains and traffic,0,0.0257,train
+8,15,"Thick smog chokes Delhi, AQI crosses 450",Waterlogging in Mumbai after downpour,0,0.0145,train
+8,18,"Thick smog chokes Delhi, AQI crosses 450",Stock market hits record high,0,0.0634,train
+8,16,"Thick smog chokes Delhi, AQI crosses 450",India lose first ODI to England,0,0.0354,train
+8,17,"Thick smog chokes Delhi, AQI crosses 450",England beat India in opening one-day match,0,0.0512,train
+8,10,"Thick smog chokes Delhi, AQI crosses 450",Apple unveils new iPhone with faster chip,0,0.0117,train
+8,11,"Thick smog chokes Delhi, AQI crosses 450",New iPhone launched with upgraded processor,0,0.0229,train
+8,12,"Thick smog chokes Delhi, AQI crosses 450",Apple's latest iPhone brings bigger battery and faster chip,0,0.0307,train
+2,4,Reserve Bank keeps interest rates unchanged,India wins series 3-1 against Australia,0,0.1426,train
+2,5,Reserve Bank keeps interest rates unchanged,Team India clinch the series in Sydney,0,0.1292,train
+2,3,Reserve Bank keeps interest rates unchanged,"RBI leaves key rate steady, eyes inflation",1,0.2322,train
+2,9,Reserve Bank keeps interest rates unchanged,India announces new education policy,0,0.0994,train
+2,6,Reserve Bank keeps interest rates unchanged,India seal 3-1 Test series victory over Australia,0,0.0996,train
+2,13,Reserve Bank keeps interest rates unchanged,Heavy rain floods streets in Mumbai,0,0.0455,train
+2,14,Reserve Bank keeps interest rates unchanged,Mumbai rains disrupt trains and traffic,0,0.0693,train
+2,15,Reserve Bank keeps interest rates unchanged,Waterlogging in Mumbai after downpour,0,0.0581,train
+2,18,Reserve Bank keeps interest rates unchanged,Stock market hits record high,0,0.0979,train
+2,16,Reserve Bank keeps interest rates unchanged,India lose first ODI to England,0,0.0933,train
+2,17,Reserve Bank keeps interest rates unchanged,England beat India in opening one-day match,0,0.0968,train
+2,10,Reserve Bank keeps interest rates unchanged,Apple unveils new iPhone with faster chip,0,0.0677,train
+2,11,Reserve Bank keeps interest rates unchanged,New iPhone launched with upgraded processor,0,0.0460,train
+2,12,Reserve Bank keeps interest rates unchanged,Apple's latest iPhone brings bigger battery and faster chip,0,0.1427,train
+2,19,Reserve Bank keeps interest rates unchanged,Government announces subsidy for electric cars,0,0.0657,train
+4,5,India wins series 3-1 against Australia,Team India clinch the series in Sydney,1,0.5267,train
+4,3,India wins series 3-1 against Australia,"RBI leaves key rate steady, eyes inflation",0,0.1154,train
+4,9,India wins series 3-1 against Australia,India announces new education policy,0,0.1187,train
+4,6,India wins series 3-1 against Australia,India seal 3-1 Test series victory over Australia,1,0.5112,train
+4,13,India wins series 3-1 against Australia,Heavy rain floods streets in Mumbai,0,0.0515,train
+4,14,India wins series 3-1 against Australia,Mumbai rains disrupt trains and traffic,0,0.0669,train
+4,15,India wins series 3-1 against Australia,Waterlogging in Mumbai after downpour,0,0.0419,train
+4,18,India wins series 3-1 against Australia,Stock market hits record high,0,0.0725,train
+4,16,India wins series 3-1 against Australia,India lose first ODI to England,0,0.2825,train
+4,17,India wins series 3-1 against Australia,England beat India in opening one-day match,0,0.2902,train
+4,10,India wins series 3-1 against Australia,Apple unveils new iPhone with faster chip,0,0.0203,train
+4,11,India wins series 3-1 against Australia,New iPhone launched with upgraded processor,0,0.0266,train
+4,12,India wins series 3-1 against Australia,Apple's latest iPhone brings bigger battery and faster chip,0,0.1009,train
+4,19,India wins series 3-1 against Australia,Government announces subsidy for electric cars,0,0.0835,train
+5,3,Team India clinch the series in Sydney,"RBI leaves key rate steady, eyes inflation",0,0.1398,train
+5,9,Team India clinch the series in Sydney,India announces new education policy,0,0.1300,train
+5,6,Team India clinch the series in Sydney,India seal 3-1 Test series victory over Australia,1,0.4142,train
+5,13,Team India clinch the series in Sydney,Heavy rain floods streets in Mumbai,0,0.0745,train
+5,14,Team India clinch the series in Sydney,Mumbai rains disrupt trains and traffic,0,0.0487,train
+5,15,Team India clinch the series in Sydney,Waterlogging in Mumbai after downpour,0,0.0639,train
+5,18,Team India clinch the series in Sydney,Stock market hits record high,0,0.0789,train
+5,16,Team India clinch the series in Sydney,India lose first ODI to England,0,0.2312,train
+5,17,Team India clinch the series in Sydney,England beat India in opening one-day match,0,0.2724,train
+5,10,Team India clinch the series in Sydney,Apple unveils new iPhone with faster chip,0,0.0649,train
+5,11,Team India clinch the series in Sydney,New iPhone launched with upgraded processor,0,0.1129,train
+5,12,Team India clinch the series in Sydney,Apple's latest iPhone brings bigger battery and faster chip,0,0.1190,train
+5,19,Team India clinch the series in Sydney,Government announces subsidy for electric cars,0,0.0724,train
+5,20,Team India clinch the series in Sydney,New EV subsidy to make electric cars cheaper,0,0.0377,train
+5,26,Team India clinch the series in Sydney,Monsoon expected to arrive early this year,0,0.1078,train
+3,9,"RBI leaves key rate steady, eyes inflation",India announces new education policy,0,0.1124,train
+3,6,"RBI leaves key rate steady, eyes inflation",India seal 3-1 Test series victory over Australia,0,0.0846,train
+3,13,"RBI leaves key rate steady, eyes inflation",Heavy rain floods streets in Mumbai,0,0.0637,train
+3,14,"RBI leaves key rate steady, eyes inflation",Mumbai rains disrupt trains and traffic,0,0.0478,train
+3,15,"RBI leaves key rate steady, eyes inflation",Waterlogging in Mumbai after downpour,0,0.0464,train
+3,18,"RBI leaves key rate steady, eyes inflation",Stock market hits record high,0,0.0964,train
+3,16,"RBI leaves key rate steady, eyes inflation",India lose first ODI to England,0,0.0682,train
+3,17,"RBI leaves key rate steady, eyes inflation",England beat India in opening one-day match,0,0.0682,train
+3,10,"RBI leaves key rate steady, eyes inflation",Apple unveils new iPhone with faster chip,0,0.0452,train
+3,11,"RBI leaves key rate steady, eyes inflation",New iPhone launched with upgraded processor,0,0.0131,train
+3,12,"RBI leaves key rate steady, eyes inflation",Apple's latest iPhone brings bigger battery and faster chip,0,0.0828,train
+3,19,"RBI leaves key rate steady, eyes inflation",Government announces subsidy for electric cars,0,0.0661,train
+3,20,"RBI leaves key rate steady, eyes inflation",New EV subsidy to make electric cars cheaper,0,0.0091,train
+3,26,"RBI leaves key rate steady, eyes inflation",Monsoon expected to arrive early this year,0,0.1268,train
+3,21,"RBI leaves key rate steady, eyes inflation",Electric vehicle buyers to get government support,0,0.0158,train
+9,6,India announces new education policy,India seal 3-1 Test series victory over Australia,0,0.1289,train
+9,13,India announces new education policy,Heavy rain floods streets in Mumbai,0,0.0076,train
+9,14,India announces new education policy,Mumbai rains disrupt trains and traffic,0,0.0440,train
+9,15,India announces new education policy,Waterlogging in Mumbai after downpour,0,0.0175,train
+9,18,India announces new education policy,Stock market hits record high,0,0.0974,train
+9,16,India announces new education policy,India lose first ODI to England,0,0.1000,train
+9,17,India announces new education policy,England beat India in opening one-day match,0,0.1076,train
+9,10,India announces new education policy,Apple unveils new iPhone with faster chip,0,0.1663,train
+9,11,India announces new education policy,New iPhone launched with upgraded processor,0,0.1837,train
+9,12,India announces new education policy,Apple's latest iPhone brings bigger battery and faster chip,0,0.1372,train
+9,19,India announces new education policy,Government announces subsidy for electric cars,0,0.2440,train
+9,20,India announces new education policy,New EV subsidy to make electric cars cheaper,0,0.1470,train
+9,26,India announces new education policy,Monsoon expected to arrive early this year,0,0.0726,train
+9,21,India announces new education policy,Electric vehicle buyers to get government support,0,0.1892,train
+6,13,India seal 3-1 Test series victory over Australia,Heavy rain floods streets in Mumbai,0,0.0114,train
+6,14,India seal 3-1 Test series victory over Australia,Mumbai rains disrupt trains and traffic,0,0.0249,train
+6,15,India seal 3-1 Test series victory over Australia,Waterlogging in Mumbai after downpour,0,0.0491,train
+6,18,India seal 3-1 Test series victory over Australia,Stock market hits record high,0,0.0564,train
+6,16,India seal 3-1 Test series victory over Australia,India lose first ODI to England,0,0.1630,train
+6,17,India seal 3-1 Test series victory over Australia,England beat India in opening one-day match,0,0.1706,train
+6,10,India seal 3-1 Test series victory over Australia,Apple unveils new iPhone with faster chip,0,0.0358,train
+6,11,India seal 3-1 Test series victory over Australia,New iPhone launched with upgraded processor,0,0.0516,train
+6,12,India seal 3-1 Test series victory over Australia,Apple's latest iPhone brings bigger battery and faster chip,0,0.0689,train
+6,19,India seal 3-1 Test series victory over Australia,Government announces subsidy for electric cars,0,0.0742,train
+6,20,India seal 3-1 Test series victory over Australia,New EV subsidy to make electric cars cheaper,0,0.0402,train
+6,26,India seal 3-1 Test series victory over Australia,Monsoon expected to arrive early this year,0,0.0643,train
+6,21,India seal 3-1 Test series victory over Australia,Electric vehicle buyers to get government support,0,0.0493,train
+13,14,Heavy rain floods streets in Mumbai,Mumbai rains disrupt trains and traffic,1,0.3305,train
+13,15,Heavy rain floods streets in Mumbai,Waterlogging in Mumbai after downpour,1,0.3433,train
+13,18,Heavy rain floods streets in Mumbai,Stock market hits record high,0,0.0253,train
+13,16,Heavy rain floods streets in Mumbai,India lose first ODI to England,0,0.0492,train
+13,17,Heavy rain floods streets in Mumbai,England beat India in opening one-day match,0,0.0492,train
+13,10,Heavy rain floods streets in Mumbai,Apple unveils new iPhone with faster chip,0,0.0265,train
+13,11,Heavy rain floods streets in Mumbai,New iPhone launched with upgraded processor,0,0.0335,train
+13,12,Heavy rain floods streets in Mumbai,Apple's latest iPhone brings bigger battery and faster chip,0,0.0480,train
+13,19,Heavy rain floods streets in Mumbai,Government announces subsidy for electric cars,0,0.0315,train
+13,20,Heavy rain floods streets in Mumbai,New EV subsidy to make electric cars cheaper,0,0.0471,train
+13,26,Heavy rain floods streets in Mumbai,Monsoon expected to arrive early this year,0,0.0173,train
+13,21,Heavy rain floods streets in Mumbai,Electric vehicle buyers to get government support,0,0.0144,train
+13,24,Heavy rain floods streets in Mumbai,Retail inflation rises to 6.2% in November,0,0.0507,train
+13,25,Heavy rain floods streets in Mumbai,"Inflation climbs to 6.2 percent, data shows",0,0.0399,train
+13,22,Heavy rain floods streets in Mumbai,Gukesh wins world chess title,0,0.0156,train
+13,23,Heavy rain floods streets in Mumbai,Indian teen Gukesh crowned world chess champion,0,0.0075,train
+14,15,Mumbai rains disrupt trains and traffic,Waterlogging in Mumbai after downpour,1,0.1818,train
+14,18,Mumbai rains disrupt trains and traffic,Stock market hits record high,0,0.0472,train
+14,16,Mumbai rains disrupt trains and traffic,India lose first ODI to England,0,0.0179,train
+14,17,Mumbai rains disrupt trains and traffic,England beat India in opening one-day match,0,0.0430,train
+14,10,Mumbai rains disrupt trains and traffic,Apple unveils new iPhone with faster chip,0,0.0142,train
+14,11,Mumbai rains disrupt trains and traffic,New iPhone launched with upgraded processor,0,0.0384,train
+14,12,Mumbai rains disrupt trains and traffic,Apple's latest iPhone brings bigger battery and faster chip,0,0.0458,train
+14,19,Mumbai rains disrupt trains and traffic,Government announces subsidy for electric cars,0,0.0032,train
+14,20,Mumbai rains disrupt trains and traffic,New EV subsidy to make electric cars cheaper,0,0.0065,train
+14,26,Mumbai rains disrupt trains and traffic,Monsoon expected to arrive early this year,0,0.0162,train
+14,21,Mumbai rains disrupt trains and traffic,Electric vehicle buyers to get government support,0,0.0000,train
+14,24,Mumbai rains disrupt trains and traffic,Retail inflation rises to 6.2% in November,0,0.0067,train
+14,25,Mumbai rains disrupt trains and traffic,"Inflation climbs to 6.2 percent, data shows",0,0.0134,train
+14,22,Mumbai rains disrupt trains and traffic,Gukesh wins world chess title,0,0.0292,train
+14,23,Mumbai rains disrupt trains and traffic,Indian teen Gukesh crowned world chess champion,0,0.0105,train
+15,18,Waterlogging in Mumbai after downpour,Stock market hits record high,0,0.0390,train
+15,16,Waterlogging in Mumbai after downpour,India lose first ODI to England,0,0.0249,train
+15,17,Waterlogging in Mumbai after downpour,England beat India in opening one-day match,0,0.0532,train
+15,10,Waterlogging in Mumbai after downpour,Apple unveils new iPhone with faster chip,0,0.0349,train
+15,11,Waterlogging in Mumbai after downpour,New iPhone launched with upgraded processor,0,0.0583,train
+15,12,Waterlogging in Mumbai after downpour,Apple's latest iPhone brings bigger battery and faster chip,0,0.0966,train
+15,19,Waterlogging in Mumbai after downpour,Government announces subsidy for electric cars,0,0.0298,train
+15,20,Waterlogging in Mumbai after downpour,New EV subsidy to make electric cars cheaper,0,0.0345,train
+15,26,Waterlogging in Mumbai after downpour,Monsoon expected to arrive early this year,0,0.0351,train
+15,21,Waterlogging in Mumbai after downpour,Electric vehicle buyers to get government support,0,0.0132,train
+15,24,Waterlogging in Mumbai after downpour,Retail inflation rises to 6.2% in November,0,0.0408,train
+15,25,Waterlogging in Mumbai after downpour,"Inflation climbs to 6.2 percent, data shows",0,0.0342,train
+15,22,Waterlogging in Mumbai after downpour,Gukesh wins world chess title,0,0.0288,train
+15,23,Waterlogging in Mumbai after downpour,Indian teen Gukesh crowned world chess champion,0,0.0138,train
+18,16,Stock market hits record high,India lose first ODI to England,0,0.0694,train
+18,17,Stock market hits record high,England beat India in opening one-day match,0,0.0779,train
+18,10,Stock market hits record high,Apple unveils new iPhone with faster chip,0,0.0210,train
+18,11,Stock market hits record high,New iPhone launched with upgraded processor,0,0.0383,train
+18,12,Stock market hits record high,Apple's latest iPhone brings bigger battery and faster chip,0,0.1161,train
+18,19,Stock market hits record high,Government announces subsidy for electric cars,0,0.0443,train
+18,20,Stock market hits record high,New EV subsidy to make electric cars cheaper,0,0.0191,train
+18,26,Stock market hits record high,Monsoon expected to arrive early this year,0,0.0854,train
+18,21,Stock market hits record high,Electric vehicle buyers to get government support,0,0.0119,train
+18,24,Stock market hits record high,Retail inflation rises to 6.2% in November,0,0.0119,train
+18,25,Stock market hits record high,"Inflation climbs to 6.2 percent, data shows",0,0.0159,train
+18,22,Stock market hits record high,Gukesh wins world chess title,0,0.0324,train
+18,23,Stock market hits record high,Indian teen Gukesh crowned world chess champion,0,0.0609,train
+16,17,India lose first ODI to England,England beat India in opening one-day match,1,0.7147,train
+16,10,India lose first ODI to England,Apple unveils new iPhone with faster chip,0,0.0512,train
+16,11,India lose first ODI to England,New iPhone launched with upgraded processor,0,0.0336,train
+16,12,India lose first ODI to England,Apple's latest iPhone brings bigger battery and faster chip,0,0.0863,train
+16,19,India lose first ODI to England,Government announces subsidy for electric cars,0,0.0470,train
+16,20,India lose first ODI to England,New EV subsidy to make electric cars cheaper,0,0.0254,train
+16,26,India lose first ODI to England,Monsoon expected to arrive early this year,0,0.1048,train
+16,21,India lose first ODI to England,Electric vehicle buyers to get government support,0,0.0207,train
+16,24,India lose first ODI to England,Retail inflation rises to 6.2% in November,0,0.1271,train
+16,25,India lose first ODI to England,"Inflation climbs to 6.2 percent, data shows",0,0.0595,train
+16,22,India lose first ODI to England,Gukesh wins world chess title,0,0.0731,train
+16,23,India lose first ODI to England,Indian teen Gukesh crowned world chess champion,0,0.1182,train
+17,10,England beat India in opening one-day match,Apple unveils new iPhone with faster chip,0,0.0512,train
+17,11,England beat India in opening one-day match,New iPhone launched with upgraded processor,0,0.0411,train
+17,12,England beat India in opening one-day match,Apple's latest iPhone brings bigger battery and faster chip,0,0.1050,train
+17,19,England beat India in opening one-day match,Government announces subsidy for electric cars,0,0.0304,train
+17,20,England beat India in opening one-day match,New EV subsidy to make electric cars cheaper,0,0.0069,train
+17,26,England beat India in opening one-day match,Monsoon expected to arrive early this year,0,0.0681,train
+17,21,England beat India in opening one-day match,Electric vehicle buyers to get government support,0,0.0036,train
+17,24,England beat India in opening one-day match,Retail inflation rises to 6.2% in November,0,0.0964,train
+17,25,England beat India in opening one-day match,"Inflation climbs to 6.2 percent, data shows",0,0.0387,train
+17,22,England beat India in opening one-day match,Gukesh wins world chess title,0,0.0888,train
+17,23,England beat India in opening one-day match,Indian teen Gukesh crowned world chess champion,0,0.1351,train
+10,11,Apple unveils new iPhone with faster chip,New iPhone launched with upgraded processor,1,0.4925,train
+10,12,Apple unveils new iPhone with faster chip,Apple's latest iPhone brings bigger battery and faster chip,1,0.3983,train
+10,19,Apple unveils new iPhone with faster chip,Government announces subsidy for electric cars,0,0.0264,train
+10,20,Apple unveils new iPhone with faster chip,New EV subsidy to make electric cars cheaper,0,0.1436,train
+10,26,Apple unveils new iPhone with faster chip,Monsoon expected to arrive early this year,0,0.0172,train
+10,21,Apple unveils new iPhone with faster chip,Electric vehicle buyers to get government support,0,0.1061,train
+10,24,Apple unveils new iPhone with faster chip,Retail inflation rises to 6.2% in November,0,0.0285,train
+10,25,Apple unveils new iPhone with faster chip,"Inflation climbs to 6.2 percent, data shows",0,0.0214,train
+10,22,Apple unveils new iPhone with faster chip,Gukesh wins world chess title,0,0.0504,train
+10,23,Apple unveils new iPhone with faster chip,Indian teen Gukesh crowned world chess champion,0,0.0259,train
+11,12,New iPhone launched with upgraded processor,Apple's latest iPhone brings bigger battery and faster chip,1,0.3182,train
+11,19,New iPhone launched with upgraded processor,Government announces subsidy for electric cars,0,0.0551,train
+11,20,New iPhone launched with upgraded processor,New EV subsidy to make electric cars cheaper,0,0.1716,train
+11,26,New iPhone launched with upgraded processor,Monsoon expected to arrive early this year,0,0.0203,train
+11,21,New iPhone launched with upgraded processor,Electric vehicle buyers to get government support,0,0.0863,train
+11,24,New iPhone launched with upgraded processor,Retail inflation rises to 6.2% in November,0,0.0350,train
+11,25,New iPhone launched with upgraded processor,"Inflation climbs to 6.2 percent, data shows",0,0.0245,train
+11,22,New iPhone launched with upgraded processor,Gukesh wins world chess title,0,0.0799,train
+11,23,New iPhone launched with upgraded processor,Indian teen Gukesh crowned world chess champion,0,0.0291,train
+12,19,Apple's latest iPhone brings bigger battery and faster chip,Government announces subsidy for electric cars,0,0.0565,train
+12,20,Apple's latest iPhone brings bigger battery and faster chip,New EV subsidy to make electric cars cheaper,0,0.0629,train
+12,26,Apple's latest iPhone brings bigger battery and faster chip,Monsoon expected to arrive early this year,0,0.0765,train
+12,21,Apple's latest iPhone brings bigger battery and faster chip,Electric vehicle buyers to get government support,0,0.0377,train
+12,24,Apple's latest iPhone brings bigger battery and faster chip,Retail inflation rises to 6.2% in November,0,0.0658,train
+12,25,Apple's latest iPhone brings bigger battery and faster chip,"Inflation climbs to 6.2 percent, data shows",0,0.0553,train
+12,22,Apple's latest iPhone brings bigger battery and faster chip,Gukesh wins world chess title,0,0.0751,train
+12,23,Apple's latest iPhone brings bigger battery and faster chip,Indian teen Gukesh crowned world chess champion,0,0.0658,train
+19,20,Government announces subsidy for electric cars,New EV subsidy to make electric cars cheaper,1,0.4875,train
+19,26,Government announces subsidy for electric cars,Monsoon expected to arrive early this year,0,0.1167,train
+19,21,Government announces subsidy for electric cars,Electric vehicle buyers to get government support,1,0.4516,train
+19,24,Government announces subsidy for electric cars,Retail inflation rises to 6.2% in November,0,0.0683,train
+19,25,Government announces subsidy for electric cars,"Inflation climbs to 6.2 percent, data shows",0,0.0713,train
+19,22,Government announces subsidy for electric cars,Gukesh wins world chess title,0,0.0280,train
+19,23,Government announces subsidy for electric cars,Indian teen Gukesh crowned world chess champion,0,0.0687,train
+20,26,New EV subsidy to make electric cars cheaper,Monsoon expected to arrive early this year,0,0.0663,train
+20,21,New EV subsidy to make electric cars cheaper,Electric vehicle buyers to get government support,1,0.3818,train
+20,24,New EV subsidy to make electric cars cheaper,Retail inflation rises to 6.2% in November,0,0.0588,train
+20,25,New EV subsidy to make electric cars cheaper,"Inflation climbs to 6.2 percent, data shows",0,0.0440,train
+20,22,New EV subsidy to make electric cars cheaper,Gukesh wins world chess title,0,0.0389,train
+20,23,New EV subsidy to make electric cars cheaper,Indian teen Gukesh crowned world chess champion,0,0.0484,train
+26,21,Monsoon expected to arrive early this year,Electric vehicle buyers to get government support,0,0.0622,train
+26,24,Monsoon expected to arrive early this year,Retail inflation rises to 6.2% in November,0,0.1244,train
+26,25,Monsoon expected to arrive early this year,"Inflation climbs to 6.2 percent, data shows",0,0.0752,train
+26,22,Monsoon expected to arrive early this year,Gukesh wins world chess title,0,0.0669,train
+26,23,Monsoon expected to arrive early this year,Indian teen Gukesh crowned world chess champion,0,0.1684,train
+21,24,Electric vehicle buyers to get government support,Retail inflation rises to 6.2% in November,0,0.0676,train
+21,25,Electric vehicle buyers to get government support,"Inflation climbs to 6.2 percent, data shows",0,0.0541,train
+21,22,Electric vehicle buyers to get government support,Gukesh wins world chess title,0,0.0184,train
+21,23,Electric vehicle buyers to get government support,Indian teen Gukesh crowned world chess champion,0,0.0307,train
+24,25,Retail inflation rises to 6.2% in November,"Inflation climbs to 6.2 percent, data shows",1,0.4291,train
+24,22,Retail inflation rises to 6.2% in November,Gukesh wins world chess title,0,0.0551,train
+24,23,Retail inflation rises to 6.2% in November,Indian teen Gukesh crowned world chess champion,0,0.0755,train
+25,22,"Inflation climbs to 6.2 percent, data shows",Gukesh wins world chess title,0,0.0147,train
+25,23,"Inflation climbs to 6.2 percent, data shows",Indian teen Gukesh crowned world chess champion,0,0.0342,train
+22,23,Gukesh wins world chess title,Indian teen Gukesh crowned world chess champion,1,0.6125,train
+27,28,ISRO launches new weather satellite,New weather satellite placed in orbit by ISRO,1,0.5697,test
+27,30,ISRO launches new weather satellite,Petrol and diesel prices cut by 2 rupees,0,0.0737,test
+27,29,ISRO launches new weather satellite,ISRO's rocket carries weather satellite into space,1,0.5119,test
+27,31,ISRO launches new weather satellite,Fuel prices fall as government cuts petrol and diesel rates,0,0.1189,test
+27,34,ISRO launches new weather satellite,New metro line opens in Bengaluru,0,0.2135,test
+27,32,ISRO launches new weather satellite,India women win T20 series against South Africa,0,0.0342,test
+27,33,ISRO launches new weather satellite,Indian women clinch T20 series 2-1,0,0.0426,test
+27,35,ISRO launches new weather satellite,Earthquake of magnitude 5.8 hits Nepal,0,0.1155,test
+27,36,ISRO launches new weather satellite,"Strong quake in Nepal, tremors felt in Delhi",0,0.1014,test
+27,37,ISRO launches new weather satellite,Nepal earthquake: tremors felt across north India,0,0.0937,test
+27,40,ISRO launches new weather satellite,Delhi schools closed due to cold wave,0,0.0314,test
+27,38,ISRO launches new weather satellite,RBI expands digital rupee pilot,0,0.0117,test
+27,39,ISRO launches new weather satellite,Digital rupee trial extended to more banks,0,0.0175,test
+28,30,New weather satellite placed in orbit by ISRO,Petrol and diesel prices cut by 2 rupees,0,0.2279,test
+28,29,New weather satellite placed in orbit by ISRO,ISRO's rocket carries weather satellite into space,1,0.5069,test
+28,31,New weather satellite placed in orbit by ISRO,Fuel prices fall as government cuts petrol and diesel rates,0,0.1108,test
+28,34,New weather satellite placed in orbit by ISRO,New metro line opens in Bengaluru,0,0.2656,test
+28,32,New weather satellite placed in orbit by ISRO,India women win T20 series against South Africa,0,0.1763,test
+28,33,New weather satellite placed in orbit by ISRO,Indian women clinch T20 series 2-1,0,0.1417,test
+28,35,New weather satellite placed in orbit by ISRO,Earthquake of magnitude 5.8 hits Nepal,0,0.1329,test
+28,36,New weather satellite placed in orbit by ISRO,"Strong quake in Nepal, tremors felt in Delhi",0,0.1664,test
+28,37,New weather satellite placed in orbit by ISRO,Nepal earthquake: tremors felt across north India,0,0.1935,test
+28,40,New weather satellite placed in orbit by ISRO,Delhi schools closed due to cold wave,0,0.1853,test
+28,38,New weather satellite placed in orbit by ISRO,RBI expands digital rupee pilot,0,0.1834,test
+28,39,New weather satellite placed in orbit by ISRO,Digital rupee trial extended to more banks,0,0.2600,test
+30,29,Petrol and diesel prices cut by 2 rupees,ISRO's rocket carries weather satellite into space,0,0.1675,test
+30,31,Petrol and diesel prices cut by 2 rupees,Fuel prices fall as government cuts petrol and diesel rates,1,0.5506,test
+30,34,Petrol and diesel prices cut by 2 rupees,New metro line opens in Bengaluru,0,0.0377,test
+30,32,Petrol and diesel prices cut by 2 rupees,India women win T20 series against South Africa,0,0.1610,test
+30,33,Petrol and diesel prices cut by 2 rupees,Indian women clinch T20 series 2-1,0,0.1192,test
+30,35,Petrol and diesel prices cut by 2 rupees,Earthquake of magnitude 5.8 hits Nepal,0,0.1765,test
+30,36,Petrol and diesel prices cut by 2 rupees,"Strong quake in Nepal, tremors felt in Delhi",0,0.0238,test
+30,37,Petrol and diesel prices cut by 2 rupees,Nepal earthquake: tremors felt across north India,0,0.0445,test
+30,40,Petrol and diesel prices cut by 2 rupees,Delhi schools closed due to cold wave,0,0.0901,test
+30,38,Petrol and diesel prices cut by 2 rupees,RBI expands digital rupee pilot,0,0.1533,test
+30,39,Petrol and diesel prices cut by 2 rupees,Digital rupee trial extended to more banks,0,0.1653,test
+30,45,Petrol and diesel prices cut by 2 rupees,New airport opens in Navi Mumbai,0,0.0785,test
+29,31,ISRO's rocket carries weather satellite into space,Fuel prices fall as government cuts petrol and diesel rates,0,0.1550,test
+29,34,ISRO's rocket carries weather satellite into space,New metro line opens in Bengaluru,0,0.0214,test
+29,32,ISRO's rocket carries weather satellite into space,India women win T20 series against South Africa,0,0.2533,test
+29,33,ISRO's rocket carries weather satellite into space,Indian women clinch T20 series 2-1,0,0.2021,test
+29,35,ISRO's rocket carries weather satellite into space,Earthquake of magnitude 5.8 hits Nepal,0,0.0324,test
+29,36,ISRO's rocket carries weather satellite into space,"Strong quake in Nepal, tremors felt in Delhi",0,0.0338,test
+29,37,ISRO's rocket carries weather satellite into space,Nepal earthquake: tremors felt across north India,0,0.0443,test
+29,40,ISRO's rocket carries weather satellite into space,Delhi schools closed due to cold wave,0,0.1294,test
+29,38,ISRO's rocket carries weather satellite into space,RBI expands digital rupee pilot,0,0.1376,test
+29,39,ISRO's rocket carries weather satellite into space,Digital rupee trial extended to more banks,0,0.2215,test
+29,45,ISRO's rocket carries weather satellite into space,New airport opens in Navi Mumbai,0,0.1348,test
+31,34,Fuel prices fall as government cuts petrol and diesel rates,New metro line opens in Bengaluru,0,0.0947,test
+31,32,Fuel prices fall as government cuts petrol and diesel rates,India women win T20 series against South Africa,0,0.0566,test
+31,33,Fuel prices fall as government cuts petrol and diesel rates,Indian women clinch T20 series 2-1,0,0.0566,test
+31,35,Fuel prices fall as government cuts petrol and diesel rates,Earthquake of magnitude 5.8 hits Nepal,0,0.2378,test
+31,36,Fuel prices fall as government cuts petrol and diesel rates,"Strong quake in Nepal, tremors felt in Delhi",0,0.0837,test
+31,37,Fuel prices fall as government cuts petrol and diesel rates,Nepal earthquake: tremors felt across north India,0,0.0975,test
+31,40,Fuel prices fall as government cuts petrol and diesel rates,Delhi schools closed due to cold wave,0,0.0216,test
+31,38,Fuel prices fall as government cuts petrol and diesel rates,RBI expands digital rupee pilot,0,0.0851,test
+31,39,Fuel prices fall as government cuts petrol and diesel rates,Digital rupee trial extended to more banks,0,0.0282,test
+31,45,Fuel prices fall as government cuts petrol and diesel rates,New airport opens in Navi Mumbai,0,0.0053,test
+34,32,New metro line opens in Bengaluru,India women win T20 series against South Africa,0,0.0698,test
+34,33,New metro line opens in Bengaluru,Indian women clinch T20 series 2-1,0,0.0825,test
+34,35,New metro line opens in Bengaluru,Earthquake of magnitude 5.8 hits Nepal,0,0.2695,test
+34,36,New metro line opens in Bengaluru,"Strong quake in Nepal, tremors felt in Delhi",0,0.4707,test
+34,37,New metro line opens in Bengaluru,Nepal earthquake: tremors felt across north India,0,0.3627,test
+34,40,New metro line opens in Bengaluru,Delhi schools closed due to cold wave,0,0.1333,test
+34,38,New metro line opens in Bengaluru,RBI expands digital rupee pilot,0,0.0140,test
+34,39,New metro line opens in Bengaluru,Digital rupee trial extended to more banks,0,0.0209,test
+34,45,New metro line opens in Bengaluru,New airport opens in Navi Mumbai,0,0.4451,test
+34,41,New metro line opens in Bengaluru,Christmas shopping boosts online sales,0,0.1198,test
+32,33,India women win T20 series against South Africa,Indian women clinch T20 series 2-1,1,0.6422,test
+32,35,India women win T20 series against South Africa,Earthquake of magnitude 5.8 hits Nepal,0,0.0527,test
+32,36,India women win T20 series against South Africa,"Strong quake in Nepal, tremors felt in Delhi",0,0.0331,test
+32,37,India women win T20 series against South Africa,Nepal earthquake: tremors felt across north India,0,0.0876,test
+32,40,India women win T20 series against South Africa,Delhi schools closed due to cold wave,0,0.1088,test
+32,38,India women win T20 series against South Africa,RBI expands digital rupee pilot,0,0.1508,test
+32,39,India women win T20 series against South Africa,Digital rupee trial extended to more banks,0,0.2057,test
+32,45,India women win T20 series against South Africa,New airport opens in Navi Mumbai,0,0.1358,test
+32,41,India women win T20 series against South Africa,Christmas shopping boosts online sales,0,0.2021,test
+32,42,India women win T20 series against South Africa,Online retailers see record Christmas sales,0,0.0419,test
+32,43,India women win T20 series against South Africa,India and South Africa draw first Test,0,0.3012,test
+32,44,India women win T20 series against South Africa,Rain forces draw in India v South Africa Test,0,0.3235,test
+33,35,Indian women clinch T20 series 2-1,Earthquake of magnitude 5.8 hits Nepal,0,0.0633,test
+33,36,Indian women clinch T20 series 2-1,"Strong quake in Nepal, tremors felt in Delhi",0,0.0240,test
+33,37,Indian women clinch T20 series 2-1,Nepal earthquake: tremors felt across north India,0,0.0730,test
+33,40,Indian women clinch T20 series 2-1,Delhi schools closed due to cold wave,0,0.1466,test
+33,38,Indian women clinch T20 series 2-1,RBI expands digital rupee pilot,0,0.1730,test
+33,39,Indian women clinch T20 series 2-1,Digital rupee trial extended to more banks,0,0.2711,test
+33,45,Indian women clinch T20 series 2-1,New airport opens in Navi Mumbai,0,0.1104,test
+33,41,Indian women clinch T20 series 2-1,Christmas shopping boosts online sales,0,0.1545,test
+33,42,Indian women clinch T20 series 2-1,Online retailers see record Christmas sales,0,0.0456,test
+33,43,Indian women clinch T20 series 2-1,India and South Africa draw first Test,0,0.1977,test
+33,44,Indian women clinch T20 series 2-1,Rain forces draw in India v South Africa Test,0,0.2074,test
+35,36,Earthquake of magnitude 5.8 hits Nepal,"Strong quake in Nepal, tremors felt in Delhi",1,0.5719,test
+35,37,Earthquake of magnitude 5.8 hits Nepal,Nepal earthquake: tremors felt across north India,1,0.4796,test
+35,40,Earthquake of magnitude 5.8 hits Nepal,Delhi schools closed due to cold wave,0,0.1448,test
+35,38,Earthquake of magnitude 5.8 hits Nepal,RBI expands digital rupee pilot,0,0.0444,test
+35,39,Earthquake of magnitude 5.8 hits Nepal,Digital rupee trial extended to more banks,0,0.0567,test
+35,45,Earthquake of magnitude 5.8 hits Nepal,New airport opens in Navi Mumbai,0,0.1103,test
+35,41,Earthquake of magnitude 5.8 hits Nepal,Christmas shopping boosts online sales,0,0.1905,test
+35,42,Earthquake of magnitude 5.8 hits Nepal,Online retailers see record Christmas sales,0,0.0157,test
+35,43,Earthquake of magnitude 5.8 hits Nepal,India and South Africa draw first Test,0,0.2835,test
+35,44,Earthquake of magnitude 5.8 hits Nepal,Rain forces draw in India v South Africa Test,0,0.2075,test
+36,37,"Strong quake in Nepal, tremors felt in Delhi",Nepal earthquake: tremors felt across north India,1,0.6041,test
+36,40,"Strong quake in Nepal, tremors felt in Delhi",Delhi schools closed due to cold wave,0,0.1519,test
+36,38,"Strong quake in Nepal, tremors felt in Delhi",RBI expands digital rupee pilot,0,0.0265,test
+36,39,"Strong quake in Nepal, tremors felt in Delhi",Digital rupee trial extended to more banks,0,0.0526,test
+36,45,"Strong quake in Nepal, tremors felt in Delhi",New airport opens in Navi Mumbai,0,0.1735,test
+36,41,"Strong quake in Nepal, tremors felt in Delhi",Christmas shopping boosts online sales,0,0.1814,test
+36,42,"Strong quake in Nepal, tremors felt in Delhi",Online retailers see record Christmas sales,0,0.0110,test
+36,43,"Strong quake in Nepal, tremors felt in Delhi",India and South Africa draw first Test,0,0.1666,test
+36,44,"Strong quake in Nepal, tremors felt in Delhi",Rain forces draw in India v South Africa Test,0,0.2938,test
+37,40,Nepal earthquake: tremors felt across north India,Delhi schools closed due to cold wave,0,0.2737,test
+37,38,Nepal earthquake: tremors felt across north India,RBI expands digital rupee pilot,0,0.0496,test
+37,39,Nepal earthquake: tremors felt across north India,Digital rupee trial extended to more banks,0,0.0800,test
+37,45,Nepal earthquake: tremors felt across north India,New airport opens in Navi Mumbai,0,0.1814,test
+37,41,Nepal earthquake: tremors felt across north India,Christmas shopping boosts online sales,0,0.0053,test
+37,42,Nepal earthquake: tremors felt across north India,Online retailers see record Christmas sales,0,0.0103,test
+37,43,Nepal earthquake: tremors felt across north India,India and South Africa draw first Test,0,0.2292,test
+37,44,Nepal earthquake: tremors felt across north India,Rain forces draw in India v South Africa Test,0,0.3852,test
+40,38,Delhi schools closed due to cold wave,RBI expands digital rupee pilot,0,0.1714,test
+40,39,Delhi schools closed due to cold wave,Digital rupee trial extended to more banks,0,0.2755,test
+40,45,Delhi schools closed due to cold wave,New airport opens in Navi Mumbai,0,0.1246,test
+40,41,Delhi schools closed due to cold wave,Christmas shopping boosts online sales,0,0.1060,test
+40,42,Delhi schools closed due to cold wave,Online retailers see record Christmas sales,0,0.0256,test
+40,43,Delhi schools closed due to cold wave,India and South Africa draw first Test,0,0.0954,test
+40,44,Delhi schools closed due to cold wave,Rain forces draw in India v South Africa Test,0,0.1840,test
+38,39,RBI expands digital rupee pilot,Digital rupee trial extended to more banks,1,0.6310,test
+38,45,RBI expands digital rupee pilot,New airport opens in Navi Mumbai,0,0.0997,test
+38,41,RBI expands digital rupee pilot,Christmas shopping boosts online sales,0,0.1425,test
+38,42,RBI expands digital rupee pilot,Online retailers see record Christmas sales,0,0.0392,test
+38,43,RBI expands digital rupee pilot,India and South Africa draw first Test,0,0.0688,test
+38,44,RBI expands digital rupee pilot,Rain forces draw in India v South Africa Test,0,0.1280,test
+39,45,Digital rupee trial extended to more banks,New airport opens in Navi Mumbai,0,0.1588,test
+39,41,Digital rupee trial extended to more banks,Christmas shopping boosts online sales,0,0.2011,test
+39,42,Digital rupee trial extended to more banks,Online retailers see record Christmas sales,0,0.0500,test
+39,43,Digital rupee trial extended to more banks,India and South Africa draw first Test,0,0.1017,test
+39,44,Digital rupee trial extended to more banks,Rain forces draw in India v South Africa Test,0,0.2195,test
+45,41,New airport opens in Navi Mumbai,Christmas shopping boosts online sales,0,0.1340,test
+45,42,New airport opens in Navi Mumbai,Online retailers see record Christmas sales,0,0.0313,test
+45,43,New airport opens in Navi Mumbai,India and South Africa draw first Test,0,0.1193,test
+45,44,New airport opens in Navi Mumbai,Rain forces draw in India v South Africa Test,0,0.2203,test
+41,42,Christmas shopping boosts online sales,Online retailers see record Christmas sales,1,0.2442,test
+41,43,Christmas shopping boosts online sales,India and South Africa draw first Test,0,0.0837,test
+41,44,Christmas shopping boosts online sales,Rain forces draw in India v South Africa Test,0,0.1810,test
+42,43,Online retailers see record Christmas sales,India and South Africa draw first Test,0,0.0464,test
+42,44,Online retailers see record Christmas sales,Rain forces draw in India v South Africa Test,0,0.0683,test
+43,44,India and South Africa draw first Test,Rain forces draw in India v South Africa Test,1,0.6962,test
