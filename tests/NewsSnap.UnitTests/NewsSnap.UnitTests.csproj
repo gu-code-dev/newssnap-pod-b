@@ -22,6 +22,7 @@
     <ProjectReference Include="..\..\src\NewsSnap.Domain\NewsSnap.Domain.csproj" />
     <ProjectReference Include="..\..\src\NewsSnap.Application\NewsSnap.Application.csproj" />
     <ProjectReference Include="..\..\src\NewsSnap.PipelineWorker\NewsSnap.PipelineWorker.csproj" />
+    <ProjectReference Include="..\..\src\NewsSnap.ML\NewsSnap.ML.csproj" />
   </ItemGroup>
 
 </Project>
