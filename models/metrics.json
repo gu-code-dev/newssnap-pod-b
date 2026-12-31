@@ -32,5 +32,27 @@
     "purity": 0.9474,
     "handCheckDay": "2026-12-24",
     "handCheckPurity": 0.8333
+  },
+  "ranking": {
+    "seed": 42,
+    "dataset": "data/ranking/interactions.csv",
+    "split": "by day: days 0-9 train, days 10 and later test",
+    "readers": 400,
+    "stories": 300,
+    "trainInteractions": 7723,
+    "testInteractions": 3129,
+    "testReaders": 400,
+    "k": 10,
+    "model": {
+      "hitRateAt10": 0.8425,
+      "ndcgAt10": 0.3821
+    },
+    "baseline": {
+      "name": "popular list",
+      "hitRateAt10": 0.4,
+      "ndcgAt10": 0.0534
+    },
+    "beatsBaseline": true,
+    "newReaderGetsPopularList": true
   }
 }

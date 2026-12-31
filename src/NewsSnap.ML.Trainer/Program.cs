@@ -1,6 +1,7 @@
 using System.Globalization;
 
 using NewsSnap.ML.Trainer;
+using NewsSnap.ML.Trainer.Ranking;
 
 var command = string.Join(' ', args.TakeWhile(a => !a.StartsWith("--", StringComparison.Ordinal)))
     .ToLowerInvariant();
@@ -20,9 +21,19 @@ switch (command)
             return DedupTrainer.Run(options);
         }
 
+    case "train ranking":
+        {
+            var options = new RankingOptions(
+                MetricsPath: GetOption(args, "--metrics") ?? Path.Combine("models", "metrics.json"),
+                ModelPath: GetOption(args, "--model") ?? Path.Combine("models", "ranking-mf.zip"),
+                DataPath: GetOption(args, "--data") ?? Path.Combine("data", "ranking", "interactions.csv"));
+
+            return RankingTrainer.Run(options);
+        }
+
     default:
-        Console.WriteLine("Usage: dotnet run --project src/NewsSnap.ML.Trainer -- train dedup");
-        Console.WriteLine("Options: --data, --pairs, --metrics, --model, --hand-check-day yyyy-MM-dd");
+        Console.WriteLine("Usage: dotnet run --project src/NewsSnap.ML.Trainer -- train dedup | train ranking");
+        Console.WriteLine("Options: --data, --metrics, --model (dedup also: --pairs, --hand-check-day yyyy-MM-dd)");
         return command is "" or "help" ? 0 : 1;
 }
 
