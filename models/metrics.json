@@ -44,8 +44,8 @@
     "testReaders": 400,
     "k": 10,
     "model": {
-      "hitRateAt10": 0.8425,
-      "ndcgAt10": 0.3821
+      "hitRateAt10": 0.855,
+      "ndcgAt10": 0.3931
     },
     "baseline": {
       "name": "popular list",

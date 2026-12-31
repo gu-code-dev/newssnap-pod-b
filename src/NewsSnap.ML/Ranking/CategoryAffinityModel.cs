@@ -64,6 +64,7 @@ public sealed class CategoryAffinityModel(MLContext ml)
                 LabelColumnName = nameof(AffinityRow.Label),
                 ApproximationRank = 8,
                 NumberOfIterations = 200,
+                NumberOfThreads = 1,
                 Quiet = true
             }));
 
